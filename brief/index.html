@@ -99,7 +99,7 @@
     <div class="col">
       <h1 class="display">Daily&nbsp;Brief.</h1>
       <!-- FILL: weekday, month day, year, time, e.g. "Sunday · Aug 9, 2026 · 6:00 AM ET" -->
-      <p class="deck mono">Saturday · Nov 28, 2026 · 6:00 AM ET</p>
+      <p class="deck mono">Sunday · Nov 29, 2026 · 6:00 AM ET</p>
       <!-- FILL, OPTIONAL: only if a source-wide problem occurred (e.g. egress blocked).
            Omit this <p> entirely on a normal run. -->
     </div>
@@ -114,10 +114,10 @@
       <!-- FILL: 3-5 top stories. Each: one-line headline, muted why-it-matters,
            numbered cite link to the item's URL in the sections below. -->
       <ol class="rundown-list">
-        <li><span class="rundown-head">Google says DeepCrossAttention can make transformer training reach comparable quality up to three times faster.</span> <span class="rundown-why">The architecture changes residual connections into learned routing across earlier layers.</span><a class="cite" href="https://research.google/blog/supercharging-transformer-residual-connections/">[1]</a></li>
-        <li><span class="rundown-head">Moonshot’s Kimi for Science program offers selected researchers up to $20,000 in API credits.</span> <span class="rundown-why">The program puts a concrete token budget behind its pitch for AI-assisted research.</span><a class="cite" href="https://www.kimi.ai/news/kimi-for-science-program">[2]</a></li>
-        <li><span class="rundown-head">OpenAI counterclaimed against Apple in their consumer-hardware trade-secrets dispute.</span> <span class="rundown-why">The case has become a two-sided fight over device information and supplier relationships.</span><a class="cite" href="https://www.theguardian.com/technology/2026/nov/27/openai-countersues-apple-trade-secrets">[3]</a></li>
-        <li><span class="rundown-head">A UK parliamentary committee asked Anthropic for the unredacted METR report on AI R&amp;D acceleration.</span> <span class="rundown-why">It brings the public disclosure of frontier-lab evaluation work into the policy spotlight.</span><a class="cite" href="https://committees.parliament.uk/publications/56062/standard/pdf/">[4]</a></li>
+        <li><span class="rundown-head">A scan found five malicious GGUF models among 3.27 million public Hugging Face repositories.</span> <span class="rundown-why">The report documents template poisoning and a hidden Windows remote-access trojan, putting model-file provenance squarely in the developer conversation.</span><a class="cite" href="https://malspark.com/blog/malicious-gguf-models-hugging-face/">[1]</a></li>
+        <li><span class="rundown-head">Hacker News revisited the connection between language modeling and compression.</span> <span class="rundown-why">The discussion landed alongside current arguments over predictive loss as a measure of model capability.</span><a class="cite" href="https://proceedings.iclr.cc/paper_files/paper/2024/file/3cbf627fa24fb6cb576e04e689b9428b-Paper-Conference.pdf">[2]</a></li>
+        <li><span class="rundown-head">Google DeepMind's new reliability benchmark asks whether models solve ordinary tasks consistently, not only once.</span> <span class="rundown-why">Its 544 prompts target repeatable behavior across foundational capabilities.</span><a class="cite" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/">[3]</a></li>
+        <li><span class="rundown-head">DeepBinary offers a measurable test for agents finding flaws in closed-source Windows kernel binaries.</span> <span class="rundown-why">The authors replay reported crashes on fresh virtual machines, tying long-horizon agent behavior to validated outcomes.</span><a class="cite" href="https://arxiv.org/abs/2611.33486">[4]</a></li>
       </ol>
     </div>
   </section>
@@ -128,16 +128,24 @@
        Developer Pulse items may include a quoted reaction after the summary:
        <blockquote class="reaction">"quote text" <span class="who">&mdash; username on <a href="hn-thread-url">HN</a></span></blockquote> -->
   <section class="band" id="developer-pulse">
-    <div class="rail"><h2 class="label label--section">Developer Pulse</h2><p class="rail-note">4 items</p></div>
+    <div class="rail">
+      <h2 class="label label--section">Developer Pulse</h2>
+      <p class="rail-note">3 items</p>
+    </div>
     <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://research.google/blog/supercharging-transformer-residual-connections/">Google’s DeepCrossAttention achieves comparable model quality up to 3× faster</a></h3><p class="entry-meta">HN thread posted Nov 27, 2026 · 410 points · 157 comments · <a href="https://news.ycombinator.com/item?id=50672565">HN thread</a></p><p>Google describes DeepCrossAttention as a transformer architecture that uses learned, depth-wise cross-attention to combine earlier-layer outputs instead of simply adding them. It says the method can reach comparable quality up to three times faster with a negligible parameter increase.</p><blockquote class="reaction">“I think messing with the shape and dimensions of models midway through training has a lot of promise.” <span class="who">— londons_explore on <a href="https://news.ycombinator.com/item?id=50672565">HN</a></span></blockquote></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://www.kimi.ai/news/kimi-for-science-program">Kimi for Science: More scientific ideas, made possible</a></h3><p class="entry-meta">HN thread posted Nov 27, 2026 · 186 points · 157 comments · <a href="https://news.ycombinator.com/item?id=50665920">HN thread</a></p><p>Moonshot AI’s program invites research applicants to its first cohort by Dec. 8. Selected applicants can receive up to $20,000 in Kimi API credits—about 7 billion tokens—with the allocation tied to research needs and review outcomes.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://github.com/skeeto/prospero">Prospero: bloat-free, native AI coding harness with ImGui</a></h3><p class="entry-meta">HN thread posted Nov 27, 2026 · 77 points · 29 comments · <a href="https://news.ycombinator.com/item?id=50671275">HN thread</a></p><p>Prospero is a single native executable for Windows, macOS, and Linux that connects to OpenAI-compatible and Anthropic APIs. Its maintainer says agents can develop software unattended and that the same program can run headless or remotely over SSH.</p><blockquote class="reaction">“You don’t need to drag a whole Chromium browser along just to wrap a text API.” <span class="who">— SwtCyber on <a href="https://news.ycombinator.com/item?id=50671275">HN</a></span></blockquote></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/">Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10</a></h3><p class="entry-meta">HN thread posted Nov 27, 2026 · 57 points · 13 comments · <a href="https://news.ycombinator.com/item?id=50670443">HN thread</a></p><p>A detailed tuning writeup reports 101 tokens/sec for one request and 195.7 aggregate tokens/sec across four requests on a GB10, while retaining a 131,072-token context. The author attributes the gains to vLLM settings, speculative decoding, CUDA graphs, and kernel work.</p><blockquote class="reaction">“Thank you for providing the aggregate throughput for concurrent requests.” <span class="who">— supermatt on <a href="https://news.ycombinator.com/item?id=50670443">HN</a></span></blockquote></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/">GGUF LLM Models with Hidden Malware on Hugging Face Reached 2,400+ Victims</a></h3><p class="entry-meta">Source published Nov 27, 2026 · HN thread posted Nov 28, 2026 · 308 points · 94 comments · <a href="https://news.ycombinator.com/item?id=50676752">HN thread</a></p><p>Malspark says a scan of 3,273,389 public Hugging Face model repositories found five malicious GGUF models with 2,428 downloads. Its report describes poisoned chat templates and a Windows remote-access trojan appended after the last tensor in one campaign.</p><blockquote class="reaction">"The only defense is to sandbox the agent sufficiently strongly that it can't do harm no matter what tokens it generates." <span class="who">— mrob on <a href="https://news.ycombinator.com/item?id=50676752">HN</a></span></blockquote></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://proceedings.iclr.cc/paper_files/paper/2024/file/3cbf627fa24fb6cb576e04e689b9428b-Paper-Conference.pdf">Language Modeling Is Compression</a></h3><p class="entry-meta">Source published at ICLR 2024 · HN thread posted Nov 28, 2026 · 104 points · 22 comments · <a href="https://news.ycombinator.com/item?id=50681474">HN thread</a></p><p>This ICLR paper frames probabilistic language models as lossless compressors and evaluates foundation-model compression beyond text. The authors report that Chinchilla 70B compressed ImageNet patches and LibriSpeech samples more tightly than PNG and FLAC in their experiments.</p><blockquote class="reaction">"3Blue1Brown has a wonderful 3-part series on Compression &amp; Intelligence." <span class="who">— dtf on <a href="https://news.ycombinator.com/item?id=50681474">HN</a></span></blockquote></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://pages.ethanmdavidson.com/ai-physics-breakthrough">Physics Breakthrough Simulator</a></h3><p class="entry-meta">Source has no publication date · HN thread posted Nov 28, 2026 · 177 points · 70 comments · <a href="https://news.ycombinator.com/item?id=50678273">HN thread</a></p><p>A browser satire asks players to tell an AI assistant "yes, keep going" 2,000 times while tracking sleep debt and a psychosis meter. Its page plainly labels the physics as nonsense; the HN thread turned into a discussion about verifying AI-generated scientific work.</p><blockquote class="reaction">"This is a brilliant play on the times. Well done!" <span class="who">— tomrod on <a href="https://news.ycombinator.com/item?id=50678273">HN</a></span></blockquote></article>
     </div>
   </section>
 
-  <section class="band" id="openai"><div class="rail"><h2 class="label label--section">OpenAI</h2><p class="rail-note">Nothing new in the last 24h</p></div><div class="col"><p class="empty">Nothing new in the last 24h.</p></div></section>
+  <section class="band" id="openai">
+    <div class="rail">
+      <h2 class="label label--section">OpenAI</h2>
+      <p class="rail-note">Nothing new in the last 24h</p>
+    </div>
+    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
+  </section>
 
   <section class="band" id="anthropic">
     <div class="rail">
@@ -156,11 +164,14 @@
   </section>
 
   <section class="band" id="ai-zeitgeist">
-    <div class="rail"><h2 class="label label--section">AI Zeitgeist</h2><p class="rail-note">3 items from the web sweep</p></div>
+    <div class="rail">
+      <h2 class="label label--section">AI Zeitgeist</h2>
+      <p class="rail-note">3 items from the web sweep</p>
+    </div>
     <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://www.theguardian.com/technology/2026/nov/27/openai-countersues-apple-trade-secrets">OpenAI countersues Apple over alleged trade-secret theft</a></h3><p class="entry-meta">Nov 27, 2026</p><p>OpenAI filed counterclaims against Apple, alleging that Apple obtained its trade secrets and pressured shared suppliers. Apple called the counterclaims a distraction from its earlier lawsuit against OpenAI and former Apple employees.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://committees.parliament.uk/publications/56062/standard/pdf/">UK committee asks Anthropic for an unredacted METR report</a></h3><p class="entry-meta">Nov 27, 2026</p><p>The UK Parliament’s Business, Innovation and Science and Technology Committee requested the full version of METR’s report on AI research and development acceleration at Anthropic. Its letter asks both for the omitted material and an explanation of the redactions.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://ca.finance.yahoo.com/news/nvidia-blackwell-chips-turn-china-114546617.html/">Nvidia Blackwell chips reportedly turn up at a Shanghai site</a></h3><p class="entry-meta">Nov 27, 2026</p><p>Bloomberg reported that Chinese firms installed Blackwell hardware at a Shanghai data center linked to Alice Huang. The report says the site is also connected to entities under U.S. scrutiny over concerns about chip smuggling.</p></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/">Humanity's First Exam: Testing LLM reliability</a></h3><p class="entry-meta">Nov 24, 2026</p><p>Google DeepMind launched the Humanity's First Exam benchmark and a Kaggle competition focused on reliability. The benchmark contains 544 elementary text and image prompts across 20 capabilities, testing whether models solve slight variations consistently.</p></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://arxiv.org/abs/2611.33486">Benchmarking Open-Ended Vulnerability Discovery in Windows Kernel Binaries</a></h3><p class="entry-meta">Nov 24, 2026</p><p>DeepBinary evaluates agents that inspect a Windows kernel binary with a disassembler and debugger in network-isolated virtual machines, then submit crashing proofs of concept. Across its experiments, the paper reports more than 200 vulnerabilities and 146 distinct previously unknown ones.</p></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://www.llamaindex.ai/ocria/ocria-nano-1-report.pdf">OCRia-nano-1: Fast, Accurate CPU Parsing with 8.1M Parameters</a></h3><p class="entry-meta">November 2026</p><p>LlamaIndex's technical report presents OCRia-nano-1, an 8.1-million-parameter document parser designed for CPU inference. The report compares its table and layout parsing with smaller OCR systems and gives a single-core latency measurement of 426 milliseconds per page.</p></article>
     </div>
   </section>
 
@@ -168,7 +179,7 @@
 
 <footer class="footer">
   <!-- FILL: generation timestamp -->
-  <p>Generated 2026-11-28 05:44 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p>
+  <p>Generated 2026-11-29 06:00 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p>
   <p class="disclaimer"><a href="https://github.com/tacolopo/daily-brief">Edit sources</a></p>
 </footer>
 

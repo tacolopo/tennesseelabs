@@ -14,174 +14,48 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
 <link rel="stylesheet" href="https://tennesseelabs.com/styles.css">
 <style>
-  /* Daily Brief — extends styles.css tokens; scoped to this page only */
-  .deck.mono {
-    font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.02em;
-    color: var(--ink-2);
-  }
-  .notice {
-    margin-top: 1.1rem; padding: 0.85rem 1rem;
-    background: var(--card); border: 1px solid var(--rule);
-    border-left: 2px solid var(--negated);
-    font-size: 0.875rem; line-height: 1.55; color: var(--ink-2);
-    max-width: var(--measure);
-  }
-
+  .deck.mono { font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.02em; color: var(--ink-2); }
+  .notice { margin-top: 1.1rem; padding: 0.85rem 1rem; background: var(--card); border: 1px solid var(--rule); border-left: 2px solid var(--negated); font-size: 0.875rem; line-height: 1.55; color: var(--ink-2); max-width: var(--measure); }
   .rundown-list { counter-reset: rundown; margin: 0; padding: 0; list-style: none; display: grid; gap: 1.1rem; }
   .rundown-list li { padding-left: 1.7rem; position: relative; max-width: var(--measure); }
-  .rundown-list li::before {
-    content: counter(rundown); counter-increment: rundown;
-    position: absolute; left: 0; top: 0.15rem;
-    font-family: var(--mono); font-size: 0.75rem; color: var(--accent);
-  }
-  .rundown-head { font-weight: 500; }
-  .rundown-why { color: var(--ink-2); }
-  .cite {
-    font-family: var(--mono); font-size: 0.75em; color: var(--accent);
-    vertical-align: super; margin-left: 0.2rem; text-decoration: none;
-  }
-  .cite:hover { text-decoration: underline; }
-
-  .entry-meta {
-    margin: -0.15rem 0 0.55rem; font-family: var(--mono); font-size: 0.75rem;
-    color: var(--ink-3); letter-spacing: 0.01em;
-  }
-  .entry-title a { color: var(--ink); text-decoration: none; }
-  .entry-title a:hover { color: var(--accent); }
-
-  .reaction {
-    margin: 0.85rem 0 0; padding-left: 0.9rem;
-    border-left: 2px solid var(--accent);
-    font-family: var(--serif); font-style: italic; font-size: 0.95rem;
-    color: var(--ink-2); line-height: 1.5;
-  }
-  .reaction .who {
-    display: block; margin-top: 0.3rem;
-    font-family: var(--mono); font-style: normal; font-size: 0.7rem;
-    color: var(--ink-3); letter-spacing: 0.02em;
-  }
-  .reaction .who a { color: var(--ink-3); }
-
-  .empty, .fail {
-    margin: 0; padding-left: 1rem; max-width: var(--measure);
-    border-left: 1.5px dashed var(--negated);
-    color: var(--ink-3); font-size: 0.9rem;
-  }
-  .fail { color: var(--ink-2); }
-  .fail::before { content: "\26A0  "; }
+  .rundown-list li::before { content: counter(rundown); counter-increment: rundown; position: absolute; left: 0; top: 0.15rem; font-family: var(--mono); font-size: 0.75rem; color: var(--accent); }
+  .rundown-head { font-weight: 500; } .rundown-why { color: var(--ink-2); }
+  .cite { font-family: var(--mono); font-size: 0.75em; color: var(--accent); vertical-align: super; margin-left: 0.2rem; text-decoration: none; } .cite:hover { text-decoration: underline; }
+  .entry-meta { margin: -0.15rem 0 0.55rem; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); letter-spacing: 0.01em; }
+  .entry-title a { color: var(--ink); text-decoration: none; } .entry-title a:hover { color: var(--accent); }
+  .reaction { margin: 0.85rem 0 0; padding-left: 0.9rem; border-left: 2px solid var(--accent); font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--ink-2); line-height: 1.5; }
+  .reaction .who { display: block; margin-top: 0.3rem; font-family: var(--mono); font-style: normal; font-size: 0.7rem; color: var(--ink-3); letter-spacing: 0.02em; } .reaction .who a { color: var(--ink-3); }
+  .empty, .fail { margin: 0; padding-left: 1rem; max-width: var(--measure); border-left: 1.5px dashed var(--negated); color: var(--ink-3); font-size: 0.9rem; } .fail { color: var(--ink-2); } .fail::before { content: "\26A0  "; }
 </style>
 </head>
 <body>
-
-<header class="masthead">
-  <a class="wordmark" href="https://tennesseelabs.com/" target="_self">
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <g fill="none" stroke-linecap="square">
-        <path d="M4 10H28" stroke="currentColor" stroke-width="2.4"/>
-        <path d="M7 16V22H21V16" class="mark-span" stroke-width="2.6"/>
-      </g>
-    </svg>
-    <span>Tennessee&nbsp;Labs</span>
-  </a>
-  <nav class="nav" aria-label="Sections">
-    <a href="https://tennesseelabs.com/" target="_self">Home</a>
-    <a href="https://github.com/tacolopo/daily-brief">Sources</a>
-  </nav>
-</header>
-
+<header class="masthead"><a class="wordmark" href="https://tennesseelabs.com/" target="_self"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="square"><path d="M4 10H28" stroke="currentColor" stroke-width="2.4"/><path d="M7 16V22H21V16" class="mark-span" stroke-width="2.6"/></g></svg><span>Tennessee&nbsp;Labs</span></a><nav class="nav" aria-label="Sections"><a href="https://tennesseelabs.com/" target="_self">Home</a><a href="https://github.com/tacolopo/daily-brief">Sources</a></nav></header>
 <main id="top">
-
-  <section class="band band--hero">
-    <div class="rail">
-      <p class="label">AI / Tech<br>Morning brief</p>
-      <p class="rail-note">Regenerated every morning. Every line cites its source; failed fetches are shown, never guessed.</p>
-    </div>
-    <div class="col">
-      <h1 class="display">Daily&nbsp;Brief.</h1>
-      <!-- FILL: weekday, month day, year, time, e.g. "Sunday · Aug 9, 2026 · 6:00 AM ET" -->
-      <p class="deck mono">Monday · Nov 30, 2026 · 6:00 AM ET</p>
-      <!-- FILL, OPTIONAL: only if a source-wide problem occurred (e.g. egress blocked).
-           Omit this <p> entirely on a normal run. -->
-    </div>
-  </section>
-
-  <section class="band" id="rundown">
-    <div class="rail">
-      <h2 class="label label--section">Rundown</h2>
-      <p class="rail-note">Three to five top stories, synthesized across the sections below.</p>
-    </div>
-    <div class="col">
-      <!-- FILL: 3-5 top stories. Each: one-line headline, muted why-it-matters,
-           numbered cite link to the item's URL in the sections below. -->
-      <ol class="rundown-list">
-        <li><span class="rundown-head">China Telecom released Xing4.1-Preview, a 285B-parameter open-weight mixture-of-experts model trained on Huawei hardware.</span> <span class="rundown-why">The release puts a large model trained on a domestic accelerator stack into the open-model conversation.</span><a class="cite" href="https://chinabizinsider.com/china-telecom-open-sources-xing4-1-model-trained-on-8-192-ascend-chips/">[1]</a></li>
-        <li><span class="rundown-head">An amateur astronomer says Claude helped find a dwarf-planet candidate in public Rubin and archival telescope data.</span> <span class="rundown-why">The account describes a code fix, a 50-billion-orbit search, and a 12-year observational track.</span><a class="cite" href="https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate">[2]</a></li>
-        <li><span class="rundown-head">Floodgates proposes multi-token drafting for looped language models and reports up to 7.5x lossless decoding acceleration.</span> <span class="rundown-why">The work focuses on inference speed without changing generated output.</span><a class="cite" href="https://arxiv.org/abs/2611.33896">[3]</a></li>
-        <li><span class="rundown-head">Stripe Link data showed a Black Friday record for agent purchases.</span> <span class="rundown-why">The reported growth offers an early, platform-specific signal that agent-mediated commerce is reaching real checkout volume.</span><a class="cite" href="https://notesfromtheterminal.com/story/2026-11-29-stripe-black-friday-ai-agent-spending/">[4]</a></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- FILL: one <section class="band" id="..."> per source, in this order:
-       Developer Pulse, OpenAI, Anthropic, Claude Blog, AI Zeitgeist.
-       rail-note states the item count (e.g. "4 items" or "Nothing new in the last 24h").
-       Developer Pulse items may include a quoted reaction after the summary:
-       <blockquote class="reaction">"quote text" <span class="who">&mdash; username on <a href="hn-thread-url">HN</a></span></blockquote> -->
-  <section class="band" id="developer-pulse">
-    <div class="rail">
-      <h2 class="label label--section">Developer Pulse</h2>
-      <p class="rail-note">3 items</p>
-    </div>
-    <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate">Claude and I Found a Dwarf Planet Candidate</a></h3><p class="entry-meta">Source published Nov 11, 2026 · HN thread posted Nov 29, 2026 · 379 points · 149 comments · <a href="https://news.ycombinator.com/item?id=50693649">HN thread</a></p><p>Joshua Wolk says a Claude model found a bug in orbit-search code after a candidate appeared in 2025 Rubin Observatory data. The corrected search tested 50 billion orbits and located the object in 13 public archival images spanning 2013 to 2019; the author estimates its diameter at about 590 km.</p><blockquote class="reaction">"The star of the show here is not Claude, it is the Vera Rubin observatory." <span class="who">— GuB-42 on <a href="https://news.ycombinator.com/item?id=50693649">HN</a></span></blockquote></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://arxiv.org/abs/2611.27425">TrojanMaxxing: One-shotting VLM Backdoors with Weight-Space Programming</a></h3><p class="entry-meta">Source published Nov 20, 2026 · HN thread posted Nov 29, 2026 · 234 points · 73 comments · <a href="https://news.ycombinator.com/item?id=50689903">HN thread</a></p><p>The paper uses agents to inspect and edit vision-language-model weights, then co-design visual triggers without gradient optimization or training. Its evaluation reports 93% to 100% attack success on content moderation and 78% to 100% on OCR while retaining clean accuracy.</p><blockquote class="reaction">"This is kind of like claiming that LLMs are omnipotently intelligent, I don't think we're quite there yet." <span class="who">— jstanley on <a href="https://news.ycombinator.com/item?id=50689903">HN</a></span></blockquote></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://arxiv.org/abs/2611.33896">Looped Models are Fast Multi-Token Predictors</a></h3><p class="entry-meta">Source published Nov 25, 2026 · HN thread posted Nov 30, 2026 · 102 points · 15 comments · <a href="https://news.ycombinator.com/item?id=50694426">HN thread</a></p><p>The authors introduce Floodgates, a self-speculative decoding method that trains shallow loops to draft several future tokens in parallel. Across seven models and five benchmarks, they report up to 7.5x acceleration and describe it as lossless decoding.</p><blockquote class="reaction">"Using looped layers, with shallow loops as a self-contained speculative decoding seems pretty elegant." <span class="who">— hankbond on <a href="https://news.ycombinator.com/item?id=50694426">HN</a></span></blockquote></article>
-    </div>
-  </section>
-
-  <section class="band" id="openai">
-    <div class="rail">
-      <h2 class="label label--section">OpenAI</h2>
-      <p class="rail-note">Nothing new in the last 24h</p>
-    </div>
-    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
-  </section>
-
-  <section class="band" id="anthropic">
-    <div class="rail">
-      <h2 class="label label--section">Anthropic</h2>
-      <p class="rail-note">Nothing new in the last 24h</p>
-    </div>
-    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
-  </section>
-
-  <section class="band" id="claude-blog">
-    <div class="rail">
-      <h2 class="label label--section">Claude Blog</h2>
-      <p class="rail-note">Nothing new in the last 24h</p>
-    </div>
-    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
-  </section>
-
-  <section class="band" id="ai-zeitgeist">
-    <div class="rail">
-      <h2 class="label label--section">AI Zeitgeist</h2>
-      <p class="rail-note">3 items from the web sweep</p>
-    </div>
-    <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://chinabizinsider.com/china-telecom-open-sources-xing4-1-model-trained-on-8-192-ascend-chips/">China Telecom open-sources Xing4.1-Preview</a></h3><p class="entry-meta">Nov 30, 2026</p><p>China Telecom's Xing AGI unit released Xing4.1-Preview, a 285-billion-parameter mixture-of-experts model with 17 billion active parameters. The report says it was trained on 8,192 Huawei Ascend 910C chips and released as open weights.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://notesfromtheterminal.com/story/2026-11-29-stripe-black-friday-ai-agent-spending/">Stripe data says Black Friday was the busiest day yet for AI shopping agents</a></h3><p class="entry-meta">Nov 29, 2026</p><p>A report on Stripe Link data says agent transaction volume on Black Friday rose 36% above the preceding record day. The figures are limited to Stripe's Link wallet data, but they show a sharp increase in agent-mediated checkout activity during the holiday sale.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/">Gemini 4 Carbon's introductory API pricing expires</a></h3><p class="entry-meta">Source published Nov 10, 2026 · pricing change effective Nov 30, 2026</p><p>Google's launch post says the introductory price for Gemini 4 Carbon ends today, with public-access pricing moving from $2 to $4 per million input tokens and from $10 to $20 per million output tokens.</p></article>
-    </div>
-  </section>
-
+  <section class="band band--hero"><div class="rail"><p class="label">AI / Tech<br>Morning brief</p><p class="rail-note">Regenerated every morning. Every line cites its source; failed fetches are shown, never guessed.</p></div><div class="col"><h1 class="display">Daily&nbsp;Brief.</h1><p class="deck mono">Tuesday · Dec 1, 2026 · 6:00 AM ET</p></div></section>
+  <section class="band" id="rundown"><div class="rail"><h2 class="label label--section">Rundown</h2><p class="rail-note">Four top stories, synthesized across the sections below.</p></div><div class="col"><ol class="rundown-list">
+    <li><span class="rundown-head">Cursor has been rebranded as Grok Build, keeping its desktop IDE and adding a companion terminal product.</span> <span class="rundown-why">The change consolidates the coding products while retaining third-party models.</span><a class="cite" href="https://grok.com/news/cursor-is-now-grok-build">[1]</a></li>
+    <li><span class="rundown-head">Claude Projects is now in beta for Team and Enterprise users, with a coordinator chat that spawns parallel work threads.</span> <span class="rundown-why">It changes Projects from static chat folders into a long-running work surface.</span><a class="cite" href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise">[2]</a></li>
+    <li><span class="rundown-head">Cloudflare released updated open-weight extraction models, Clairic and Clairic-flash.</span> <span class="rundown-why">The release targets document- and information-extraction workflows with hosted and downloadable weights.</span><a class="cite" href="https://blog.cloudflare.com/open-clairic/">[3]</a></li>
+    <li><span class="rundown-head">Mistral released Clipstral, a 1.2B-parameter open multimodal embedding model.</span> <span class="rundown-why">Its shared representation for image, video, and multilingual text is aimed at search and classification systems.</span><a class="cite" href="https://mistral.ai/news/mistral-multimodal-embed/">[4]</a></li>
+  </ol></div></section>
+  <section class="band" id="developer-pulse"><div class="rail"><h2 class="label label--section">Developer Pulse</h2><p class="rail-note">4 items</p></div><div class="col">
+    <article class="entry"><h3 class="entry-title"><a href="https://weights-as-code.pages.dev/">A Language Model Architecture Whose Initial Weights an LLM Can Write as Code</a></h3><p class="entry-meta">HN thread posted Nov 30, 2026 · 513 points · 173 comments · <a href="https://news.ycombinator.com/item?id=50699217">HN thread</a></p><p>The author describes an LLM-written compiler that fills more than 97% of a language model’s stored weights from corpus statistics, before gradient descent trains a 103M-parameter network on top. The project reports training on 10B tokens on one GPU and a separately editable fact layer.</p><blockquote class="reaction">“This is a novel initialization rebranded as weight-space programming so that it sounds more ground-breaking than it actually is.” <span class="who">— suddenlybananas on <a href="https://news.ycombinator.com/item?id=50699217">HN</a></span></blockquote></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://blog.cloudflare.com/open-clairic/">Cloudflare Clairic System One Extraction Models Are Now Open-Weight</a></h3><p class="entry-meta">HN thread posted Dec 1, 2026 · 163 points · 37 comments · <a href="https://news.ycombinator.com/item?id=50710269">HN thread</a></p><p>Cloudflare announced updated open-weight Clairic and Clairic-flash models for extraction tasks, with hosted Workers AI access and weights on Hugging Face. The post positions them as purpose-built models rather than general agent calls.</p><blockquote class="reaction">“Intelligence needs to be right-sized.” <span class="who">— datadrivenangel on <a href="https://news.ycombinator.com/item?id=50710269">HN</a></span></blockquote></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses">A Visual Guide to Agent Harnesses</a></h3><p class="entry-meta">HN thread posted Nov 30, 2026 · 304 points · 54 comments · <a href="https://news.ycombinator.com/item?id=50702171">HN thread</a></p><p>Maarten Grootendorst compares how Pi, OpenCode, Hermes, and OpenClaw wrap the same underlying model into materially different agents. The guide uses more than 30 visuals and a small educational harness to explain the design choices.</p></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/">DoorDash reduced LLM search costs by 98% without losing accuracy</a></h3><p class="entry-meta">HN thread posted Nov 30, 2026 · 224 points · 185 comments · <a href="https://news.ycombinator.com/item?id=50703563">HN thread</a></p><p>DoorDash says it replaced a native-search approach with a retrieval system that preserved or slightly improved the accuracy it measured while sharply cutting search costs. HN discussion focused on how the architecture compares with conventional Lucene and Elasticsearch-based search.</p></article>
+  </div></section>
+  <section class="band" id="openai"><div class="rail"><h2 class="label label--section">OpenAI</h2><p class="rail-note">Nothing new in the last 24h</p></div><div class="col"><p class="empty">Nothing new in the last 24h.</p></div></section>
+  <section class="band" id="anthropic"><div class="rail"><h2 class="label label--section">Anthropic</h2><p class="rail-note">Nothing new in the last 24h</p></div><div class="col"><p class="empty">Nothing new in the last 24h.</p></div></section>
+  <section class="band" id="claude-blog"><div class="rail"><h2 class="label label--section">Claude Blog</h2><p class="rail-note">2 items</p></div><div class="col">
+    <article class="entry"><h3 class="entry-title"><a href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise">Claude projects are now in beta on Team and Enterprise plans</a></h3><p class="entry-meta">Nov 30, 2026</p><p>The redesigned Projects experience gives each project a coordinator conversation that can split incoming work into parallel threads. Anthropic says threads inherit project instructions and, for cloud threads, use project memory; existing projects remain available as “classic projects.”</p></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud">Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud</a></h3><p class="entry-meta">Nov 30, 2026</p><p>Verified public-sector security teams can access Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 through Amazon Bedrock in AWS GovCloud (US). The post says this is the first AWS GovCloud availability for Mythos and the first approved-customer region for ITAR-regulated workloads.</p></article>
+  </div></section>
+  <section class="band" id="ai-zeitgeist"><div class="rail"><h2 class="label label--section">AI Zeitgeist</h2><p class="rail-note">3 items from the web sweep</p></div><div class="col">
+    <article class="entry"><h3 class="entry-title"><a href="https://mistral.ai/news/mistral-multimodal-embed/">Mistral releases Clipstral, a multimodal embedding model</a></h3><p class="entry-meta">Nov 30, 2026</p><p>Mistral released the 1.2B-parameter open-weight model to embed images, video, and multilingual text in one shared space. The company says the weights and inference code are available under Apache 2.0 and describes search, zero-shot classification, and dataset curation as target uses.</p></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/">AWS outlines new developer paths from idea to app</a></h3><p class="entry-meta">Nov 30, 2026</p><p>AWS announced additions spanning Kiro, Strands Agents, AWS Amplify, and Lambda, framing them as connected paths from prompt to deployed application. The update is part of AWS’s re:Invent announcements.</p></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://grok.com/news/cursor-is-now-grok-build">Cursor is now Grok Build</a></h3><p class="entry-meta">Nov 30, 2026</p><p>The announcement folds SpaceXSI’s and Cursor’s coding products under the Grok Build brand. Cursor becomes the desktop app; Grok Build TUI is the terminal companion, while the company says the IDE, agent sessions, and third-party models continue to work as before.</p></article>
+  </div></section>
 </main>
-
-<footer class="footer">
-  <!-- FILL: generation timestamp -->
-  <p>Generated 2026-11-30 05:42 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p>
-  <p class="disclaimer"><a href="https://github.com/tacolopo/daily-brief">Edit sources</a></p>
-</footer>
-
+<footer class="footer"><p>Generated 2026-12-01 05:42 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p><p class="disclaimer"><a href="https://github.com/tacolopo/daily-brief">Edit sources</a></p></footer>
 </body>
 </html>

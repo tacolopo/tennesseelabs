@@ -14,48 +14,172 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
 <link rel="stylesheet" href="https://tennesseelabs.com/styles.css">
 <style>
-  .deck.mono { font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.02em; color: var(--ink-2); }
-  .notice { margin-top: 1.1rem; padding: 0.85rem 1rem; background: var(--card); border: 1px solid var(--rule); border-left: 2px solid var(--negated); font-size: 0.875rem; line-height: 1.55; color: var(--ink-2); max-width: var(--measure); }
+  /* Daily Brief — extends styles.css tokens; scoped to this page only */
+  .deck.mono {
+    font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.02em;
+    color: var(--ink-2);
+  }
+  .notice {
+    margin-top: 1.1rem; padding: 0.85rem 1rem;
+    background: var(--card); border: 1px solid var(--rule);
+    border-left: 2px solid var(--negated);
+    font-size: 0.875rem; line-height: 1.55; color: var(--ink-2);
+    max-width: var(--measure);
+  }
+
   .rundown-list { counter-reset: rundown; margin: 0; padding: 0; list-style: none; display: grid; gap: 1.1rem; }
   .rundown-list li { padding-left: 1.7rem; position: relative; max-width: var(--measure); }
-  .rundown-list li::before { content: counter(rundown); counter-increment: rundown; position: absolute; left: 0; top: 0.15rem; font-family: var(--mono); font-size: 0.75rem; color: var(--accent); }
-  .rundown-head { font-weight: 500; } .rundown-why { color: var(--ink-2); }
-  .cite { font-family: var(--mono); font-size: 0.75em; color: var(--accent); vertical-align: super; margin-left: 0.2rem; text-decoration: none; } .cite:hover { text-decoration: underline; }
-  .entry-meta { margin: -0.15rem 0 0.55rem; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); letter-spacing: 0.01em; }
-  .entry-title a { color: var(--ink); text-decoration: none; } .entry-title a:hover { color: var(--accent); }
-  .reaction { margin: 0.85rem 0 0; padding-left: 0.9rem; border-left: 2px solid var(--accent); font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--ink-2); line-height: 1.5; }
-  .reaction .who { display: block; margin-top: 0.3rem; font-family: var(--mono); font-style: normal; font-size: 0.7rem; color: var(--ink-3); letter-spacing: 0.02em; } .reaction .who a { color: var(--ink-3); }
-  .empty, .fail { margin: 0; padding-left: 1rem; max-width: var(--measure); border-left: 1.5px dashed var(--negated); color: var(--ink-3); font-size: 0.9rem; } .fail { color: var(--ink-2); } .fail::before { content: "\26A0  "; }
+  .rundown-list li::before {
+    content: counter(rundown); counter-increment: rundown;
+    position: absolute; left: 0; top: 0.15rem;
+    font-family: var(--mono); font-size: 0.75rem; color: var(--accent);
+  }
+  .rundown-head { font-weight: 500; }
+  .rundown-why { color: var(--ink-2); }
+  .cite {
+    font-family: var(--mono); font-size: 0.75em; color: var(--accent);
+    vertical-align: super; margin-left: 0.2rem; text-decoration: none;
+  }
+  .cite:hover { text-decoration: underline; }
+
+  .entry-meta {
+    margin: -0.15rem 0 0.55rem; font-family: var(--mono); font-size: 0.75rem;
+    color: var(--ink-3); letter-spacing: 0.01em;
+  }
+  .entry-title a { color: var(--ink); text-decoration: none; }
+  .entry-title a:hover { color: var(--accent); }
+
+  .reaction {
+    margin: 0.85rem 0 0; padding-left: 0.9rem;
+    border-left: 2px solid var(--accent);
+    font-family: var(--serif); font-style: italic; font-size: 0.95rem;
+    color: var(--ink-2); line-height: 1.5;
+  }
+  .reaction .who {
+    display: block; margin-top: 0.3rem;
+    font-family: var(--mono); font-style: normal; font-size: 0.7rem;
+    color: var(--ink-3); letter-spacing: 0.02em;
+  }
+  .reaction .who a { color: var(--ink-3); }
+
+  .empty, .fail {
+    margin: 0; padding-left: 1rem; max-width: var(--measure);
+    border-left: 1.5px dashed var(--negated);
+    color: var(--ink-3); font-size: 0.9rem;
+  }
+  .fail { color: var(--ink-2); }
+  .fail::before { content: "\26A0  "; }
 </style>
 </head>
 <body>
-<header class="masthead"><a class="wordmark" href="https://tennesseelabs.com/" target="_self"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="square"><path d="M4 10H28" stroke="currentColor" stroke-width="2.4"/><path d="M7 16V22H21V16" class="mark-span" stroke-width="2.6"/></g></svg><span>Tennessee&nbsp;Labs</span></a><nav class="nav" aria-label="Sections"><a href="https://tennesseelabs.com/" target="_self">Home</a><a href="https://github.com/tacolopo/daily-brief">Sources</a></nav></header>
+
+<header class="masthead">
+  <a class="wordmark" href="https://tennesseelabs.com/" target="_self">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <g fill="none" stroke-linecap="square">
+        <path d="M4 10H28" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M7 16V22H21V16" class="mark-span" stroke-width="2.6"/>
+      </g>
+    </svg>
+    <span>Tennessee&nbsp;Labs</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="https://tennesseelabs.com/" target="_self">Home</a>
+    <a href="https://github.com/tacolopo/daily-brief">Sources</a>
+  </nav>
+</header>
+
 <main id="top">
-  <section class="band band--hero"><div class="rail"><p class="label">AI / Tech<br>Morning brief</p><p class="rail-note">Regenerated every morning. Every line cites its source; failed fetches are shown, never guessed.</p></div><div class="col"><h1 class="display">Daily&nbsp;Brief.</h1><p class="deck mono">Tuesday · Dec 1, 2026 · 6:00 AM ET</p></div></section>
-  <section class="band" id="rundown"><div class="rail"><h2 class="label label--section">Rundown</h2><p class="rail-note">Four top stories, synthesized across the sections below.</p></div><div class="col"><ol class="rundown-list">
-    <li><span class="rundown-head">Cursor has been rebranded as Grok Build, keeping its desktop IDE and adding a companion terminal product.</span> <span class="rundown-why">The change consolidates the coding products while retaining third-party models.</span><a class="cite" href="https://grok.com/news/cursor-is-now-grok-build">[1]</a></li>
-    <li><span class="rundown-head">Claude Projects is now in beta for Team and Enterprise users, with a coordinator chat that spawns parallel work threads.</span> <span class="rundown-why">It changes Projects from static chat folders into a long-running work surface.</span><a class="cite" href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise">[2]</a></li>
-    <li><span class="rundown-head">Cloudflare released updated open-weight extraction models, Clairic and Clairic-flash.</span> <span class="rundown-why">The release targets document- and information-extraction workflows with hosted and downloadable weights.</span><a class="cite" href="https://blog.cloudflare.com/open-clairic/">[3]</a></li>
-    <li><span class="rundown-head">Mistral released Clipstral, a 1.2B-parameter open multimodal embedding model.</span> <span class="rundown-why">Its shared representation for image, video, and multilingual text is aimed at search and classification systems.</span><a class="cite" href="https://mistral.ai/news/mistral-multimodal-embed/">[4]</a></li>
-  </ol></div></section>
-  <section class="band" id="developer-pulse"><div class="rail"><h2 class="label label--section">Developer Pulse</h2><p class="rail-note">4 items</p></div><div class="col">
-    <article class="entry"><h3 class="entry-title"><a href="https://weights-as-code.pages.dev/">A Language Model Architecture Whose Initial Weights an LLM Can Write as Code</a></h3><p class="entry-meta">HN thread posted Nov 30, 2026 · 513 points · 173 comments · <a href="https://news.ycombinator.com/item?id=50699217">HN thread</a></p><p>The author describes an LLM-written compiler that fills more than 97% of a language model’s stored weights from corpus statistics, before gradient descent trains a 103M-parameter network on top. The project reports training on 10B tokens on one GPU and a separately editable fact layer.</p><blockquote class="reaction">“This is a novel initialization rebranded as weight-space programming so that it sounds more ground-breaking than it actually is.” <span class="who">— suddenlybananas on <a href="https://news.ycombinator.com/item?id=50699217">HN</a></span></blockquote></article>
-    <article class="entry"><h3 class="entry-title"><a href="https://blog.cloudflare.com/open-clairic/">Cloudflare Clairic System One Extraction Models Are Now Open-Weight</a></h3><p class="entry-meta">HN thread posted Dec 1, 2026 · 163 points · 37 comments · <a href="https://news.ycombinator.com/item?id=50710269">HN thread</a></p><p>Cloudflare announced updated open-weight Clairic and Clairic-flash models for extraction tasks, with hosted Workers AI access and weights on Hugging Face. The post positions them as purpose-built models rather than general agent calls.</p><blockquote class="reaction">“Intelligence needs to be right-sized.” <span class="who">— datadrivenangel on <a href="https://news.ycombinator.com/item?id=50710269">HN</a></span></blockquote></article>
-    <article class="entry"><h3 class="entry-title"><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses">A Visual Guide to Agent Harnesses</a></h3><p class="entry-meta">HN thread posted Nov 30, 2026 · 304 points · 54 comments · <a href="https://news.ycombinator.com/item?id=50702171">HN thread</a></p><p>Maarten Grootendorst compares how Pi, OpenCode, Hermes, and OpenClaw wrap the same underlying model into materially different agents. The guide uses more than 30 visuals and a small educational harness to explain the design choices.</p></article>
-    <article class="entry"><h3 class="entry-title"><a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/">DoorDash reduced LLM search costs by 98% without losing accuracy</a></h3><p class="entry-meta">HN thread posted Nov 30, 2026 · 224 points · 185 comments · <a href="https://news.ycombinator.com/item?id=50703563">HN thread</a></p><p>DoorDash says it replaced a native-search approach with a retrieval system that preserved or slightly improved the accuracy it measured while sharply cutting search costs. HN discussion focused on how the architecture compares with conventional Lucene and Elasticsearch-based search.</p></article>
-  </div></section>
-  <section class="band" id="openai"><div class="rail"><h2 class="label label--section">OpenAI</h2><p class="rail-note">Nothing new in the last 24h</p></div><div class="col"><p class="empty">Nothing new in the last 24h.</p></div></section>
-  <section class="band" id="anthropic"><div class="rail"><h2 class="label label--section">Anthropic</h2><p class="rail-note">Nothing new in the last 24h</p></div><div class="col"><p class="empty">Nothing new in the last 24h.</p></div></section>
-  <section class="band" id="claude-blog"><div class="rail"><h2 class="label label--section">Claude Blog</h2><p class="rail-note">2 items</p></div><div class="col">
-    <article class="entry"><h3 class="entry-title"><a href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise">Claude projects are now in beta on Team and Enterprise plans</a></h3><p class="entry-meta">Nov 30, 2026</p><p>The redesigned Projects experience gives each project a coordinator conversation that can split incoming work into parallel threads. Anthropic says threads inherit project instructions and, for cloud threads, use project memory; existing projects remain available as “classic projects.”</p></article>
-    <article class="entry"><h3 class="entry-title"><a href="https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud">Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud</a></h3><p class="entry-meta">Nov 30, 2026</p><p>Verified public-sector security teams can access Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 through Amazon Bedrock in AWS GovCloud (US). The post says this is the first AWS GovCloud availability for Mythos and the first approved-customer region for ITAR-regulated workloads.</p></article>
-  </div></section>
-  <section class="band" id="ai-zeitgeist"><div class="rail"><h2 class="label label--section">AI Zeitgeist</h2><p class="rail-note">3 items from the web sweep</p></div><div class="col">
-    <article class="entry"><h3 class="entry-title"><a href="https://mistral.ai/news/mistral-multimodal-embed/">Mistral releases Clipstral, a multimodal embedding model</a></h3><p class="entry-meta">Nov 30, 2026</p><p>Mistral released the 1.2B-parameter open-weight model to embed images, video, and multilingual text in one shared space. The company says the weights and inference code are available under Apache 2.0 and describes search, zero-shot classification, and dataset curation as target uses.</p></article>
-    <article class="entry"><h3 class="entry-title"><a href="https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/">AWS outlines new developer paths from idea to app</a></h3><p class="entry-meta">Nov 30, 2026</p><p>AWS announced additions spanning Kiro, Strands Agents, AWS Amplify, and Lambda, framing them as connected paths from prompt to deployed application. The update is part of AWS’s re:Invent announcements.</p></article>
-    <article class="entry"><h3 class="entry-title"><a href="https://grok.com/news/cursor-is-now-grok-build">Cursor is now Grok Build</a></h3><p class="entry-meta">Nov 30, 2026</p><p>The announcement folds SpaceXSI’s and Cursor’s coding products under the Grok Build brand. Cursor becomes the desktop app; Grok Build TUI is the terminal companion, while the company says the IDE, agent sessions, and third-party models continue to work as before.</p></article>
-  </div></section>
+
+  <section class="band band--hero">
+    <div class="rail">
+      <p class="label">AI / Tech<br>Morning brief</p>
+      <p class="rail-note">Regenerated every morning. Every line cites its source; failed fetches are shown, never guessed.</p>
+    </div>
+    <div class="col">
+      <h1 class="display">Daily&nbsp;Brief.</h1>
+      <!-- FILL: weekday, month day, year, time, e.g. "Sunday · Aug 9, 2026 · 6:00 AM ET" -->
+      <p class="deck mono">Wednesday · Dec 2, 2026 · 6:00 AM ET</p>
+      <!-- FILL, OPTIONAL: only if a source-wide problem occurred (e.g. egress blocked).
+           Omit this <p> entirely on a normal run. -->
+    </div>
+  </section>
+
+  <section class="band" id="rundown">
+    <div class="rail">
+      <h2 class="label label--section">Rundown</h2>
+      <p class="rail-note">Three to five top stories, synthesized across the sections below.</p>
+    </div>
+    <div class="col">
+      <!-- FILL: 3-5 top stories. Each: one-line headline, muted why-it-matters,
+           numbered cite link to the item's URL in the sections below. -->
+      <ol class="rundown-list">
+        <li><span class="rundown-head">Amazon released Ergo, an open-weights model aimed at software engineering and agentic workflows.</span> <span class="rundown-why">Its launch makes model weights available while retaining a separate-agreement condition for very large model-as-a-service resellers.</span><a class="cite" href="https://www.aboutamazon.com/amazon-ergo">[1]</a></li>
+        <li><span class="rundown-head">OpenAI and AWS expanded their Bedrock partnership, adding cyber models, credits, and joint engineering support.</span> <span class="rundown-why">The announcement extends OpenAI model access and managed-agent options inside AWS.</span><a class="cite" href="https://openai.com/index/openai-aws-reinvent-2026">[2]</a></li>
+        <li><span class="rundown-head">Ai2 released DR Tulu 2, a fully open 4B deep-research agent trained in simulated search environments.</span> <span class="rundown-why">The accompanying DR-Anything framework is meant to move agent-training search workloads off commercial web-search APIs.</span><a class="cite" href="https://allenai.org/blog/dr-tulu2">[3]</a></li>
+        <li><span class="rundown-head">Google DeepMind introduced the open CellGemma model for predicting cellular responses to candidate treatments.</span> <span class="rundown-why">Google says a lab-verified collaboration used it to identify ways to sensitize resistant tumor cells to CAR T immunotherapy.</span><a class="cite" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/">[4]</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FILL: one <section class="band" id="..."> per source, in this order:
+       Developer Pulse, OpenAI, Anthropic, Claude Blog, AI Zeitgeist.
+       rail-note states the item count (e.g. "4 items" or "Nothing new in the last 24h").
+       Developer Pulse items may include a quoted reaction after the summary:
+       <blockquote class="reaction">"quote text" <span class="who">&mdash; username on <a href="hn-thread-url">HN</a></span></blockquote> -->
+  <section class="band" id="developer-pulse">
+    <div class="rail"><h2 class="label label--section">Developer Pulse</h2><p class="rail-note">4 items</p></div>
+    <div class="col">
+      <article class="entry"><h3 class="entry-title"><a href="https://www.aboutamazon.com/amazon-ergo">Amazon Ergo: A fast, cost-effective open-weights model</a></h3><p class="entry-meta">Source published Dec 1, 2026 · HN thread posted Dec 1, 2026 · 1,500 points · 600 comments · <a href="https://news.ycombinator.com/item?id=50718402">HN thread</a></p><p>Amazon introduced Ergo for software engineering and agentic workflows. Its announcement describes open weights, Amazon Bedrock availability, and a $20 million annual-revenue threshold above which a provider offering the model as a service needs a separate agreement.</p><blockquote class="reaction">“Open weight models drive up Bedrock margins.” <span class="who">— hodder on <a href="https://news.ycombinator.com/item?id=50718402">HN</a></span></blockquote></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/">CellGemma: Predicting cell responses to help accelerate cancer research</a></h3><p class="entry-meta">Source published Dec 1, 2026 · HN thread posted Dec 1, 2026 · 253 points · 71 comments · <a href="https://news.ycombinator.com/item?id=50717614">HN thread</a></p><p>Google DeepMind’s open CellGemma model predicts how human cells may respond to candidate treatments, letting researchers screen drug and gene-target strategies virtually. Google says its academic collaboration identified candidates that sensitized resistant tumor cells to CAR T immunotherapy and verified the finding in the lab.</p><blockquote class="reaction">“This is the true promise of AI: being able to find new cures and do research at an industrial scale.” <span class="who">— mlmonkey on <a href="https://news.ycombinator.com/item?id=50717614">HN</a></span></blockquote></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache">Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses</a></h3><p class="entry-meta">Source published Dec 1, 2026 · HN thread posted Dec 1, 2026 · 406 points · 175 comments · <a href="https://news.ycombinator.com/item?id=50717029">HN thread</a></p><p>Requesty analyzed 30 days of coding-agent traffic and estimated that Claude’s 5-to-30-minute pauses accounted for 15.2% of its bill, versus 0.8% for GPT in the same interval. The post attributes the difference to default prompt-cache lifetimes; an Anthropic employee noted in the HN discussion that Claude Code defaults to a one-hour cache.</p></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/">Code-driven AI illustrations are more useful than images from dedicated image models</a></h3><p class="entry-meta">Source published Nov 28, 2026 · HN thread posted Dec 1, 2026 · 230 points · 125 comments · <a href="https://news.ycombinator.com/item?id=50724017">HN thread</a></p><p>Simon Willison argues that newer language models are increasingly useful for visual design when they generate editable artifacts such as HTML, SVG, or Canvas code. The practical advantage, he writes, is that people can inspect, modify, and iterate on the result rather than only regenerate an opaque image.</p></article>
+    </div>
+  </section>
+
+  <section class="band" id="openai">
+    <div class="rail">
+      <h2 class="label label--section">OpenAI</h2>
+      <p class="rail-note">1 item</p>
+    </div>
+    <div class="col"><article class="entry"><h3 class="entry-title"><a href="https://openai.com/index/openai-aws-reinvent-2026">OpenAI and AWS expand partnership at re:Invent</a></h3><p class="entry-meta">Dec 1, 2026</p><p>OpenAI said the partners are expanding cyber defenses and production AI work through Amazon Bedrock, with OpenAI-funded credits for eligible AWS customers and joint engineering support. The post says GPT-6 Cyber is available through Daybreak Red, while GPT-6.2 Cyber is planned for Bedrock; it also highlights a public preview of Bedrock Managed Agents for OpenAI.</p></article></div>
+  </section>
+
+  <section class="band" id="anthropic">
+    <div class="rail">
+      <h2 class="label label--section">Anthropic</h2>
+      <p class="rail-note">Nothing new in the last 24h</p>
+    </div>
+    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
+  </section>
+
+  <section class="band" id="claude-blog">
+    <div class="rail">
+      <h2 class="label label--section">Claude Blog</h2>
+      <p class="rail-note">Nothing new in the last 24h</p>
+    </div>
+    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
+  </section>
+
+  <section class="band" id="ai-zeitgeist">
+    <div class="rail">
+      <h2 class="label label--section">AI Zeitgeist</h2>
+      <p class="rail-note">3 items from the web sweep</p>
+    </div>
+    <div class="col">
+      <article class="entry"><h3 class="entry-title"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/">Claude Managed Agents for Amazon Bedrock is now available in preview</a></h3><p class="entry-meta">Dec 1, 2026</p><p>AWS launched a managed Claude agent service that runs the agent harness while tools and code execute in the customer’s AWS account. AWS says it is available in 14 Regions and integrates IAM, CloudTrail, and CloudWatch controls.</p></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://allenai.org/blog/dr-tulu2">Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments</a></h3><p class="entry-meta">Dec 1, 2026</p><p>Ai2 released DR-Tulu2-4B and the DR-Anything framework, which generates simulated search tasks and local training environments. Ai2 reports state-of-the-art results among open deep-research agents on nine of ten benchmarks and is releasing the weights, infrastructure, and environments.</p></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries">NVIDIA Open Models Advance Frontier for Enterprises and Industries</a></h3><p class="entry-meta">Dec 1, 2026</p><p>NVIDIA announced the upcoming Nemotron 4 Super open-model family for enterprise agents, plus a planned Nemotron 3.5 Decision model for agent choices. The announcement also covered open models and tools for tabular data, robotics, autonomous vehicles, and digital biology; NVIDIA says Nemotron 4 Super is due in early 2027.</p></article>
+    </div>
+  </section>
+
 </main>
-<footer class="footer"><p>Generated 2026-12-01 05:42 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p><p class="disclaimer"><a href="https://github.com/tacolopo/daily-brief">Edit sources</a></p></footer>
+
+<footer class="footer">
+  <!-- FILL: generation timestamp -->
+  <p>Generated 2026-12-02 05:42 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p>
+  <p class="disclaimer"><a href="https://github.com/tacolopo/daily-brief">Edit sources</a></p>
+</footer>
+
 </body>
 </html>

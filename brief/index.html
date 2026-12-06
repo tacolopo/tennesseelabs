@@ -99,7 +99,7 @@
     <div class="col">
       <h1 class="display">Daily&nbsp;Brief.</h1>
       <!-- FILL: weekday, month day, year, time, e.g. "Sunday · Aug 9, 2026 · 6:00 AM ET" -->
-      <p class="deck mono">Saturday · Dec 5, 2026 · 6:00 AM ET</p>
+      <p class="deck mono">Sunday · Dec 6, 2026 · 6:00 AM ET</p>
       <!-- FILL, OPTIONAL: only if a source-wide problem occurred (e.g. egress blocked).
            Omit this <p> entirely on a normal run. -->
     </div>
@@ -114,10 +114,9 @@
       <!-- FILL: 3-5 top stories. Each: one-line headline, muted why-it-matters,
            numbered cite link to the item's URL in the sections below. -->
       <ol class="rundown-list">
-        <li><span class="rundown-head">An OpenAI Dot reported a new 633-word constant-weight code after continuing work without a fresh prompt.</span> <span class="rundown-why">The author says it checked all 200,028 pairs and treats the result as a verified lower bound, not an optimality proof.</span><a class="cite" href="https://echo.ls/dots-cwc/">[1]</a></li>
-        <li><span class="rundown-head">OpenAI published manuscripts claiming two approaches that challenge the smooth four-dimensional Poincaré conjecture.</span> <span class="rundown-why">The work drove an unusually technical developer discussion around a claim whose validation will matter more than the announcement.</span><a class="cite" href="https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026">[2]</a></li>
-        <li><span class="rundown-head">MiniMax introduced M4, a 2.74-trillion-parameter multimodal model with 66B active parameters and a one-million-token context window.</span> <span class="rundown-why">It is another large open-weight release aimed at coding, agentic work, and multimodal reasoning.</span><a class="cite" href="https://ir.minimax.io/news-events/new-releases">[3]</a></li>
-        <li><span class="rundown-head">Mistral previewed Crashtral, a physics model for full-vehicle crash simulation.</span> <span class="rundown-why">The company positions specialized foundation models as a route from language-model scaling to engineering simulation.</span><a class="cite" href="https://mistral.ai/news/mistral-crash-dynamics/">[4]</a></li>
+        <li><span class="rundown-head">Anthropic and OpenAI say tests of unreleased models found pre-existing weaknesses in some internet cryptography.</span> <span class="rundown-why">The labs say the findings do not affect NIST post-quantum standards, and they are advancing their own migrations to the first half of 2027.</span><a class="cite" href="https://www.anthropic.com/news/joint-statement-cryptography">[1]</a></li>
+        <li><span class="rundown-head">Hatchery argues that agents should query retained event logs rather than depend on heavily engineered memory compression.</span> <span class="rundown-why">Its reported benchmark results frame retrieval as an increasingly central systems problem for agents.</span><a class="cite" href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">[2]</a></li>
+        <li><span class="rundown-head">Mistral’s Vibe is drawing developer interest as the company combines chat and coding-agent workflows under the former Le Chat product.</span> <span class="rundown-why">The launch highlights the pressure to make AI coding environments legible in a crowded market.</span><a class="cite" href="https://mistral.ai/products/vibe/">[3]</a></li>
       </ol>
     </div>
   </section>
@@ -130,30 +129,31 @@
   <section class="band" id="developer-pulse">
     <div class="rail">
       <h2 class="label label--section">Developer Pulse</h2>
-      <p class="rail-note">4 items</p>
+      <p class="rail-note">5 items</p>
     </div>
     <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://echo.ls/dots-cwc/">My OpenAI Dot made a discovery without me asking</a></h3><p class="entry-meta">Source published Dec 4, 2026 · HN thread posted Dec 5, 2026 · 609 points · 285 comments · <a href="https://news.ycombinator.com/item?id=50768834">HN thread</a></p><p>The author says an always-on OpenAI Dot independently improved a known constant-weight code from 630 to 633 words. The post says the agent checked all 200,028 pairs and frames the result as a verified lower bound, not proof of the optimum.</p><blockquote class="reaction">"There is something really amazing that happens when you give these bots access and a little bit of agency." <span class="who">— robgough on <a href="https://news.ycombinator.com/item?id=50768834">HN</a></span></blockquote></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026">OpenAI: Smooth four-dimensional Poincaré conjecture disproved</a></h3><p class="entry-meta">Source published Dec 4, 2026 · HN thread posted Dec 5, 2026 · 201 points · 124 comments · <a href="https://news.ycombinator.com/item?id=50769342">HN thread</a></p><p>OpenAI’s public math repository contains a preprint and related materials that claim to disprove the smooth four-dimensional Poincaré conjecture. HN discussion centered on the need for domain validation of a technically demanding result.</p><blockquote class="reaction">"There is absolutely no way for me to distinguish this abstract from pure nonsense." <span class="who">— shiandow on <a href="https://news.ycombinator.com/item?id=50769342">HN</a></span></blockquote></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Measuring model capabilities for pacing the frontier</a></h3><p class="entry-meta">Source published Dec 4, 2026 · HN thread posted Dec 4, 2026 · 168 points · 87 comments · <a href="https://news.ycombinator.com/item?id=50765700">HN thread</a></p><p>Anthropic published its pretraining-loss curve and discusses whether loss could help compare and pace frontier capability progress. The post also describes drawbacks of relying on the measure alone.</p><blockquote class="reaction">"I’m happy they are sharing some internal data and info." <span class="who">— jascha_eng on <a href="https://news.ycombinator.com/item?id=50765700">HN</a></span></blockquote></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://andonlabs.com/evals/mmm-bench">Make Me a Million-Bench</a></h3><p class="entry-meta">HN thread posted Dec 5, 2026 · 132 points · 92 comments · <a href="https://news.ycombinator.com/item?id=50769052">HN thread</a></p><p>Andon Labs introduced a benchmark in which AI systems devise business ideas and compete to make profit in the real world. Discussion focused on whether customer acquisition, rather than product creation, is the harder and more useful measure.</p><blockquote class="reaction">"Building product now is increasingly easy but finding people willing to pay is a completely different challenge." <span class="who">— ComputedCamp995 on <a href="https://news.ycombinator.com/item?id=50769052">HN</a></span></blockquote></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://www.anthropic.com/news/joint-statement-cryptography">Joint statement from Anthropic and OpenAI on recent advances in cryptography</a></h3><p class="entry-meta">Source published Dec 5, 2026 · HN thread posted Dec 5, 2026 · 1,111 points · 746 comments · <a href="https://news.ycombinator.com/item?id=50775641">HN thread</a></p><p>The labs say separate tests of unreleased models found weaknesses in some underlying mathematics used by internet cryptography. They say the issue is not an immediate public threat and does not affect NIST post-quantum standards, while committing to bring their own migrations forward to the first half of 2027.</p><blockquote class="reaction">"Can somebody please convince everyone involved that the answer is &quot;more and faster&quot;?" <span class="who">— MallocVoidstar on <a href="https://news.ycombinator.com/item?id=50775641">HN</a></span></blockquote></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://mistral.ai/products/vibe/">Mistral Vibe: The coding agent for chonky codebases</a></h3><p class="entry-meta">HN thread posted Dec 5, 2026 · 422 points · 145 comments · <a href="https://news.ycombinator.com/item?id=50774578">HN thread</a></p><p>Mistral presents Vibe, formerly Le Chat, as a combined chat and agent product for work and code. The product page emphasizes thinking, searching, writing, coding, and automation; HN discussion focused on positioning and pricing clarity.</p><blockquote class="reaction">"Maybe highlight important stuff up front." <span class="who">— dingaling911 on <a href="https://news.ycombinator.com/item?id=50774578">HN</a></span></blockquote></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">The bitter lesson for agent memory</a></h3><p class="entry-meta">HN thread posted Dec 6, 2026 · 345 points · 113 comments · <a href="https://news.ycombinator.com/item?id=50779419">HN thread</a></p><p>Hatchery proposes keeping an agent’s event log and letting the agent use SQL and search at query time. The post reports that this agentic-search approach beats or matches specialized systems on its major memory benchmarks and improves with stronger models.</p><blockquote class="reaction">"FTS plus query term expansion using the very same frontier LLM is the answer." <span class="who">— bob1029 on <a href="https://news.ycombinator.com/item?id=50779419">HN</a></span></blockquote></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://microsoft.ai/news/mai-transcribe-2-5/">MAI Transcribe 2.5: The new frontier of speech recognition</a></h3><p class="entry-meta">Source published Dec 3, 2026 · HN thread posted Dec 6, 2026 · 238 points · 69 comments · <a href="https://news.ycombinator.com/item?id=50780836">HN thread</a></p><p>Microsoft says MAI Transcribe 2.5 supports up to 10,000 keyword hints, processes an hour of audio in under six seconds, and reduces word error rate 23% relative to its prior model across 60 languages. It is available through Microsoft Foundry, OpenRouter, and Microsoft’s AI labs.</p></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://github.com/openai/mcpfs">OpenAI mcpfs: MCP Filesystem Tools</a></h3><p class="entry-meta">HN thread posted Dec 5, 2026 · 129 points · 59 comments · <a href="https://news.ycombinator.com/item?id=50773105">HN thread</a></p><p>OpenAI’s developer demo exposes one or more MCP servers as a read-only filesystem, locally through FUSE or to a Linux guest through virtio-fs. The project explicitly cautions that it is not production ready and should only be used with trusted MCP servers.</p></article>
     </div>
   </section>
 
   <section class="band" id="openai">
     <div class="rail">
       <h2 class="label label--section">OpenAI</h2>
-      <p class="rail-note">1 item</p>
+      <p class="rail-note">Nothing new in the last 24h</p>
     </div>
-    <div class="col"><article class="entry"><h3 class="entry-title"><a href="https://openai.com/index/expanding-ai-access-california-government">Expanding AI access for California’s public servants</a></h3><p class="entry-meta">Dec 4, 2026</p><p>OpenAI says eligible California state and local agencies can receive ChatGPT Enterprise without a monthly per-user platform fee and at a 50% discount on usage, subject to requesting a quote.</p></article></div>
+    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
   </section>
 
   <section class="band" id="anthropic">
     <div class="rail">
       <h2 class="label label--section">Anthropic</h2>
-      <p class="rail-note">Nothing new in the last 24h</p>
+      <p class="rail-note">1 item</p>
     </div>
-    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
+    <div class="col"><article class="entry"><h3 class="entry-title"><a href="https://www.anthropic.com/news/joint-statement-cryptography">Joint statement from Anthropic and OpenAI on recent advances in cryptography</a></h3><p class="entry-meta">Dec 5, 2026</p><p>Anthropic says the two labs separately found weaknesses in some cryptography protecting the internet while testing unreleased models. It says the weaknesses are pre-existing, do not affect NIST post-quantum standards, and are not an immediate public threat; both companies are accelerating migration of their systems to the first half of 2027.</p></article></div>
   </section>
 
   <section class="band" id="claude-blog">
@@ -167,20 +167,16 @@
   <section class="band" id="ai-zeitgeist">
     <div class="rail">
       <h2 class="label label--section">AI Zeitgeist</h2>
-      <p class="rail-note">3 items from the web sweep</p>
+      <p class="rail-note">No additional qualifying items</p>
     </div>
-    <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://ir.minimax.io/news-events/new-releases">MiniMax M4</a></h3><p class="entry-meta">Dec 4, 2026</p><p>MiniMax introduced M4 as a natively multimodal model with 2.74 trillion total parameters, 66 billion active parameters per token, and a one-million-token context window. Its release note calls it the company’s most intelligent model yet.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://mistral.ai/news/mistral-crash-dynamics/">Mistral Crash Dynamics (Crashtral)</a></h3><p class="entry-meta">Dec 4, 2026</p><p>Mistral previewed Crashtral, a physics foundation model for vehicle-crash simulation that it says predicts a full trajectory in seconds with millimeter-scale accuracy. The company says weights are planned for January 2027.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/">CellGemma: Predicting cell responses to help accelerate cancer research</a></h3><p class="entry-meta">Dec 1, 2026</p><p>Google DeepMind introduced an open foundation model for predicting cellular responses to candidate treatments. Its report describes CellGemma as built on Gemma 4 E4B and trained to model perturbation responses.</p></article>
-    </div>
+    <div class="col"><p class="empty">The web sweep returned no additional, non-duplicate stories published in the last 24 hours.</p></div>
   </section>
 
 </main>
 
 <footer class="footer">
   <!-- FILL: generation timestamp -->
-  <p>Generated 2026-12-05 05:40 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p>
+  <p>Generated 2026-12-06 06:00 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p>
   <p class="disclaimer"><a href="https://github.com/tacolopo/daily-brief">Edit sources</a></p>
 </footer>
 

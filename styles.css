@@ -551,9 +551,3 @@ a { color: var(--accent); }
   .trace-mark,
   .panel-body { animation: none; opacity: 1; }
 }
-
-.checkout { max-width: 48rem; }
-.checkout form { margin: 2rem 0; }
-.checkout label { display: block; margin-bottom: .45rem; font-weight: 500; }
-.checkout select { display: block; width: 100%; padding: .65rem; font: inherit; }
-.checkout button { margin-top: 1.3rem; font: inherit; border: 0; cursor: pointer; }

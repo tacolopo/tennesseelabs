@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo checkout result · Tennessee Labs</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://tennesseelabs.com/shop/checkout/complete/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
+<link rel="stylesheet" href="/styles.css">
+
+</head>
+<body>
+<header class="masthead">
+  <a class="wordmark" href="/" aria-label="Tennessee Labs home"><img class="brand-logo" src="/tennessee-labs-logo.svg" width="640" height="160" alt="Tennessee Labs"></a>
+  <nav class="nav" aria-label="Main navigation"><a href="/#services">Services</a><a href="/shop/" aria-current="page">Shop</a><a href="/#contact">Contact</a></nav>
+</header>
+<main class="shop checkout">
+  <h1 class="display">Demo checkout result</h1>
+  <p id="result" role="status">This is a checkout simulation. No payment or booking is made.</p>
+  <p><a href="/shop/">Back to the service catalog</a></p>
+</main>
+<script>
+  const service = new URLSearchParams(location.search).get("service");
+  const labels = new Map([
+    ["TL-AI-REVIEW", "AI Tool Selection Review"],
+    ["TL-AI-INBOX", "AI Inbox Triage Pilot"],
+    ["TL-AI-STUDY", "Custom AI Feasibility Study"]
+  ]);
+  if (labels.has(service)) {
+    document.getElementById("result").textContent =
+      "Test checkout complete for " + labels.get(service) + ". Amount charged: $0. No consultation was booked.";
+  }
+</script>
+</body>
+</html>

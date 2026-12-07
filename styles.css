@@ -469,6 +469,29 @@ a { color: var(--accent); }
 
 /* ---------- contact ---------- */
 
+.shop {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 3.75rem var(--gutter);
+}
+
+.shop-intro { max-width: var(--measure); margin-bottom: 3rem; }
+.shop-service {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: 2.25rem 0;
+  border-top: 1px solid var(--rule);
+}
+.shop-service > img { width: 100%; height: auto; display: block; }
+.shop-service .entry-title { margin-top: 0; }
+.shop-action { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1.5rem; }
+.shop-checkout { background: var(--accent); color: white; padding: .55rem 1rem; text-decoration: none; }
+.shop-checkout:hover { text-decoration: underline; }
+@media (max-width: 42rem) {
+  .shop-service { grid-template-columns: 1fr; }
+}
+
 .contact-lead {
   font-family: var(--serif);
   font-size: clamp(1.25rem, 2.4vw, 1.625rem);
@@ -528,3 +551,9 @@ a { color: var(--accent); }
   .trace-mark,
   .panel-body { animation: none; opacity: 1; }
 }
+
+.checkout { max-width: 48rem; }
+.checkout form { margin: 2rem 0; }
+.checkout label { display: block; margin-bottom: .45rem; font-weight: 500; }
+.checkout select { display: block; width: 100%; padding: .65rem; font: inherit; }
+.checkout button { margin-top: 1.3rem; font: inherit; border: 0; cursor: pointer; }

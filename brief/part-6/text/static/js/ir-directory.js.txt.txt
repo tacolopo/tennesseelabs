@@ -1,0 +1,14 @@
+const search = document.querySelector('#tool-filter');
+const order = document.querySelector('#tool-order');
+const list = document.querySelector('#ir-directory');
+const tools = Array.from(list.children);
+function update() {
+  const query = search.value.trim().toLowerCase();
+  const result = tools.filter((tool) => tool.textContent.toLowerCase().includes(query));
+  if (order.selectedIndex === 1) result.sort((a, b) => a.textContent.localeCompare(b.textContent));
+  list.replaceChildren(...result);
+  document.querySelector('#tool-count').textContent =
+    result.length + (result.length === 1 ? ' tool' : ' tools');
+}
+search.addEventListener('input', update);
+order.addEventListener('change', update);

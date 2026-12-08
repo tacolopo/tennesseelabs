@@ -1,0 +1,33 @@
+import{t as e}from"./errors-Chg32I9k.js";import{t}from"./worker-client-D_HcViOP.js";import{t as n}from"./TextTransformShell-BFy7_7yy.js";import{m as r}from"./hooks-C-f2Zw2N.js";import{r as i}from"./strings-DVZstVzk.js";import{t as a}from"./jsx-runtime-CXxlYV1o.js";var o=i(`code/html-formatter`,{mode:`Mode`,format:`Format`,minify:`Minify`,indent:`Indent`,twoSpaces:`2 spaces`,fourSpaces:`4 spaces`,tabs:`Tabs`,lineWidth:`Line width`,chars80:`80`,chars100:`100`,chars120:`120`,attributes:`Long tags`,attributesWrap:`Wrap attributes`,attributesEach:`One attribute per line`,removeComments:`Remove comments`,removeCommentsHelp:`Conditional comments for old Internet Explorer are always kept.`,minifyCss:`Minify inline CSS`,minifyJs:`Minify inline JavaScript`,minifyJsHelp:`Uses Terser, which is a further download of about 300 KB the first time.`,inputLabel:`HTML`,inputPlaceholder:`Paste HTML here, or drop an .html file`,outputLabel:`Result`,saved:(e,t,n)=>`${e} down to ${t}: ${n}% smaller.`,notSmaller:e=>`${e}. This HTML is already as small as the minifier can make it.`,styleKept:e=>`The <style> block on line ${e} has CSS that could not be read, so it was left as written.`,scriptKept:e=>`The <script> block on line ${e} has JavaScript that could not be read, so it was left as written.`,sample:`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Order confirmed</title>
+<!-- styles for the confirmation page -->
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 40rem; }
+.total { font-weight: 600 }
+</style>
+</head>
+<body>
+<header class="site-header"><a href="/" class="logo">Home</a> <nav aria-label="Main"><ul><li><a href="/orders">Orders</a></li><li><a href="/help">Help</a></li></ul></nav></header>
+<main>
+<h1>Thank you, your order is on its way</h1>
+<p>Order <strong>#4821</strong> was placed on <time datetime="2026-03-14">14 March</time>.</p>
+<table><thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Price</th></tr></thead>
+<tbody><tr><td>Mechanical keyboard</td><td>1</td><td>€89.50</td></tr><tr><td>USB-C cable</td><td>2</td><td>€24.00</td></tr></tbody></table>
+<p class="total">Total: €113.50</p>
+<pre>
+  Tracking: PT 1234 5678
+  Carrier:  Standard post
+</pre>
+<form action="/subscribe" method="post"><label for="email">Get updates by email</label> <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required> <button type="submit">Subscribe</button></form>
+</main>
+<script>
+  // Highlight the total when the page loads
+  document.addEventListener('DOMContentLoaded', function () {
+    const total = document.querySelector('.total');
+    if (total) { total.classList.add('is-highlighted'); }
+  });
+<\/script>
+</body>
+</html>`}),s={mode:r.segmented(o.mode,{format:o.format,minify:o.minify},`format`),indent:r.segmented(o.indent,{2:o.twoSpaces,4:o.fourSpaces,tab:o.tabs},`2`,{when:e=>e.mode===`format`}),width:r.segmented(o.lineWidth,{80:o.chars80,100:o.chars100,120:o.chars120},`80`,{when:e=>e.mode===`format`}),attributes:r.segmented(o.attributes,{wrap:o.attributesWrap,each:o.attributesEach},`wrap`,{when:e=>e.mode===`format`}),removeComments:r.toggle(o.removeComments,!0,{help:o.removeCommentsHelp,when:e=>e.mode===`minify`}),minifyCss:r.toggle(o.minifyCss,!0,{when:e=>e.mode===`minify`}),minifyJs:r.toggle(o.minifyJs,!1,{help:o.minifyJsHelp,when:e=>e.mode===`minify`})},c=a(),l=t(()=>new Worker(new URL(`/ir-tools/assets/assets/html.worker-DxB-WD8J.js`,``+import.meta.url),{type:`module`}));function u(){return(0,c.jsx)(n,{fields:s,sample:o.sample,input:{label:o.inputLabel,placeholder:o.inputPlaceholder},output:{label:o.outputLabel,filename:e=>e.mode===`minify`?`page.min.html`:`page.html`,mime:`text/html`},transform:async(t,n,r)=>{let i=await l.run(e=>e.run(t,n),r);if(!i.ok)throw new e(i.message,{detail:i.detail});let{output:a,summary:o,warnings:s}=i;return s.length>0?{output:a,notice:{tone:`warn`,text:[o,...s].join(` `)}}:o?{output:a,notice:{tone:`ok`,text:o}}:a}})}export{u as default};

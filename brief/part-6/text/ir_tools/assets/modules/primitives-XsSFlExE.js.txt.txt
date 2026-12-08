@@ -1,0 +1,1 @@
+import{t as e}from"./cx-DEsWShBX.js";import{t}from"./jsx-runtime-CXxlYV1o.js";var n=t();function r({className:t}){return(0,n.jsx)(`span`,{"aria-hidden":`true`,className:e(`inline-block size-4 animate-spin rounded-full border-2 border-line-strong border-t-accent`,t)})}export{r as t};

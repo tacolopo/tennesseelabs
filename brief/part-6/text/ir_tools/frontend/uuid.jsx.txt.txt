@@ -1,0 +1,96 @@
+import { useState } from 'react';
+import { CopyButton } from '@/ui/actions';
+import { secureRandomInt } from '@/tools/security/passphrase-generator/logic';
+
+const crockford = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const nanoAlphabet = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-';
+function randomText(alphabet, size) {
+  return Array.from({ length: size }, () => alphabet[secureRandomInt(alphabet.length)]).join('');
+}
+function ulid() {
+  let ms = Date.now();
+  let time = '';
+  for (let i = 0; i < 10; i++) {
+    time = crockford[ms % 32] + time;
+    ms = Math.floor(ms / 32);
+  }
+  return time + randomText(crockford, 16);
+}
+export default function Identifiers() {
+  const [mode, setMode] = useState('UUID v4');
+  const [count, setCount] = useState(1);
+  const [length, setLength] = useState(21);
+  const [upper, setUpper] = useState(false);
+  const [strip, setStrip] = useState(false);
+  const [values, setValues] = useState(() => [crypto.randomUUID()]);
+  function generate(event) {
+    event.preventDefault();
+    const makers = {
+      'UUID v4': () => crypto.randomUUID(),
+      ULID: ulid,
+      NanoID: () => randomText(nanoAlphabet, length),
+    };
+    setValues(
+      Array.from({ length: count }, () => {
+        let id = makers[mode]();
+        if (strip && mode === 'UUID v4') id = id.replaceAll('-', '');
+        return upper ? id.toUpperCase() : id;
+      }),
+    );
+  }
+  return (
+    <form className="panel ir-native" onSubmit={generate}>
+      <label>
+        Format
+        <select
+          value={mode}
+          onChange={(e) => {
+            setMode(e.target.value);
+            setValues([]);
+          }}
+        >
+          {['UUID v4', 'ULID', 'NanoID'].map((x) => (
+            <option key={x}>{x}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Quantity
+        <input
+          required
+          min="1"
+          max="50"
+          type="number"
+          value={count}
+          onChange={(e) => setCount(e.target.value)}
+        />
+      </label>
+      {mode === 'NanoID' && (
+        <label>
+          NanoID length
+          <input
+            required
+            type="number"
+            min="1"
+            max="256"
+            value={length}
+            onChange={(e) => setLength(e.target.value)}
+          />
+        </label>
+      )}
+      <label>
+        <input type="checkbox" checked={upper} onChange={(e) => setUpper(e.target.checked)} />
+        Uppercase
+      </label>
+      {mode === 'UUID v4' && (
+        <label>
+          <input type="checkbox" checked={strip} onChange={(e) => setStrip(e.target.checked)} />
+          Strip hyphens
+        </label>
+      )}
+      <button>Generate new</button>
+      <CopyButton label="Copy all" text={values.join('\n')} disabled={!values.length} />
+      <output>{values.join('\n')}</output>
+    </form>
+  );
+}

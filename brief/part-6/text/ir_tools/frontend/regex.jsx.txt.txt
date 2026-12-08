@@ -1,0 +1,90 @@
+import { useEffect, useState } from 'react';
+import { CopyButton } from '@/ui/actions';
+const presets = {
+  Email: String.raw`[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}`,
+  URL: String.raw`https?://[^\s<>"]+`,
+  'ISO date': String.raw`\b\d{4}-\d{2}-\d{2}\b`,
+  'Hex color': String.raw`#(?:[\da-f]{6}|[\da-f]{3})\b`,
+  IPv4: String.raw`\b(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\b`,
+};
+function highlights(text, matches) {
+  let start = 0;
+  const parts = [];
+  for (const { at, value } of matches) {
+    parts.push(text.slice(start, at), <mark key={parts.length}>{value}</mark>);
+    start = at + value.length;
+  }
+  return [...parts, text.slice(start)];
+}
+export default function RegexTester() {
+  const [pattern, setPattern] = useState(presets.Email);
+  const [flags, setFlags] = useState('gi');
+  const [text, setText] = useState('Contact ir@example.org on 2026-12-07.');
+  const [replacement, setReplacement] = useState('');
+  const [result, setResult] = useState(null);
+  useEffect(() => {
+    setResult(null);
+    const worker = new Worker(new URL('./regex.worker.js', import.meta.url), { type: 'module' });
+    const timer = setTimeout(() => {
+      worker.terminate();
+      setResult({ error: 'The expression exceeded the time limit.' });
+    }, 3000);
+    worker.onmessage = (e) => {
+      clearTimeout(timer);
+      setResult(e.data);
+      worker.terminate();
+    };
+    worker.onerror = (e) => {
+      clearTimeout(timer);
+      setResult({ error: e.message });
+      worker.terminate();
+    };
+    worker.postMessage({ text, pattern, flags, replacement });
+    return () => {
+      clearTimeout(timer);
+      worker.terminate();
+    };
+  }, [text, pattern, flags, replacement]);
+  return (
+    <section className="panel ir-native">
+      <label>
+        Pattern
+        <input value={pattern} onChange={(e) => setPattern(e.target.value)} />
+      </label>
+      <label>
+        Flags
+        <input value={flags} onChange={(e) => setFlags(e.target.value)} />
+      </label>
+      <CopyButton label="Copy regex" text={'/' + pattern + '/' + flags} />
+      <div>
+        {Object.entries(presets).map(([label, value]) => (
+          <button key={label} onClick={() => setPattern(value)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <label>
+        Test string
+        <textarea value={text} onChange={(e) => setText(e.target.value)} />
+      </label>
+      <label>
+        Replace with
+        <input value={replacement} onChange={(e) => setReplacement(e.target.value)} />
+      </label>
+      <output>{result?.error}</output>
+      {result?.matches && (
+        <>
+          <h2>Highlighted matches</h2>
+          <pre>{highlights(text, result.matches)}</pre>
+          <h2>Replacement</h2>
+          <pre>{result.replaced}</pre>
+          <h2>
+            Match details ({result.matches.length}
+            {result.matches.length === 1000 ? '+' : ''})
+          </h2>
+          <pre>{JSON.stringify(result.matches, null, 2)}</pre>
+        </>
+      )}
+    </section>
+  );
+}

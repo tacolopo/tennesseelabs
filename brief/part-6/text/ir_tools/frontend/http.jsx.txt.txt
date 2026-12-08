@@ -1,0 +1,145 @@
+import { useEffect, useRef, useState } from 'react';
+import { CopyButton } from '@/ui/actions';
+
+const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'];
+function requestConfig(method, headerText, body) {
+  const parsed = JSON.parse(headerText || '{}');
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed))
+    throw new Error('Headers must be a JSON object.');
+  const headers = new Headers(Object.entries(parsed));
+  return { method, headers, body: ['GET', 'HEAD'].includes(method) ? undefined : body };
+}
+function formatJsonResponse(text) {
+  try {
+    return JSON.stringify(JSON.parse(text), null, 2);
+  } catch {
+    return text;
+  }
+}
+function quote(value) {
+  return "'" + value.replaceAll("'", "'\\''") + "'";
+}
+function snippets(url, config) {
+  const headers = Object.fromEntries(config.headers);
+  const args = [
+    'curl',
+    '-X',
+    config.method,
+    ...Object.entries(headers).flatMap(([k, v]) => ['-H', quote(k + ': ' + v)]),
+  ];
+  if (config.body) args.push('--data-raw', quote(config.body));
+  return {
+    cURL: [...args, quote(url)].join(' '),
+    Fetch:
+      'await fetch(' +
+      JSON.stringify(url) +
+      ', ' +
+      JSON.stringify({ ...config, headers }, null, 2) +
+      ');',
+    Axios:
+      'await axios(' +
+      JSON.stringify({ url, method: config.method, headers, data: config.body }, null, 2) +
+      ');',
+  };
+}
+export default function HttpClient() {
+  const [method, setMethod] = useState('GET');
+  const [url, setUrl] = useState('');
+  const [headers, setHeaders] = useState('{}');
+  const [body, setBody] = useState('');
+  const [result, setResult] = useState('');
+  const [pending, setPending] = useState(false);
+  const controller = useRef(null);
+  useEffect(() => () => controller.current?.abort(), []);
+  async function run(event) {
+    event.preventDefault();
+    const action = event.nativeEvent.submitter?.value || 'Send';
+    try {
+      const target = new URL(url);
+      if (!['http:', 'https:'].includes(target.protocol))
+        throw new Error('Enter an HTTP or HTTPS URL.');
+      const config = requestConfig(method, headers, body);
+      if (action !== 'Send') {
+        setResult(snippets(url, config)[action]);
+        return;
+      }
+      controller.current = new AbortController();
+      setPending(true);
+      setResult('');
+      const start = performance.now();
+      const response = await fetch(target, {
+        ...config,
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        signal: controller.current.signal,
+      });
+      let content = await response.text();
+      if (response.headers.get('content-type')?.includes('json')) {
+        content = formatJsonResponse(content);
+      }
+      setResult(
+        [
+          response.status +
+            ' ' +
+            response.statusText +
+            ' · ' +
+            Math.round(performance.now() - start) +
+            ' ms',
+          ...Array.from(response.headers, ([key, value]) => key + ': ' + value),
+          '',
+          content,
+        ].join('\n'),
+      );
+    } catch (error) {
+      setResult(error.message);
+    } finally {
+      setPending(false);
+    }
+  }
+  return (
+    <form className="panel ir-native" onSubmit={run}>
+      <label>
+        Method
+        <select value={method} onChange={(e) => setMethod(e.target.value)}>
+          {methods.map((m) => (
+            <option key={m}>{m}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        URL
+        <input
+          required
+          type="url"
+          placeholder="https://example.com/api"
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+        />
+      </label>
+      <label>
+        Headers (JSON)
+        <textarea value={headers} onChange={(e) => setHeaders(e.target.value)} />
+      </label>
+      {!['GET', 'HEAD'].includes(method) && (
+        <label>
+          Request body
+          <textarea value={body} onChange={(e) => setBody(e.target.value)} />
+        </label>
+      )}
+      <div>
+        {['Send', 'cURL', 'Fetch', 'Axios'].map((action) => (
+          <button key={action} disabled={pending} type="submit" value={action}>
+            {action}
+          </button>
+        ))}
+        {pending && (
+          <button type="button" onClick={() => controller.current.abort()}>
+            Cancel
+          </button>
+        )}
+      </div>
+      <output>{result}</output>
+      {result && <CopyButton text={result} what="Copy output" />}
+    </form>
+  );
+}

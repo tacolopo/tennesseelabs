@@ -1,0 +1,139 @@
+import { existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+process.env.NODE_ENV = 'production';
+const frontend = dirname(fileURLToPath(import.meta.url));
+const project = dirname(frontend);
+const upstream = resolve(process.argv[2]);
+const revision = '2b616d7883ddebaaccbe2529012bcf9eb6d9f5fc';
+const gitRevision = execFileSync('git', ['rev-parse', 'HEAD'], {
+  cwd: upstream,
+  encoding: 'utf8',
+}).trim();
+if (gitRevision !== revision) throw new Error('Use OpenJellyKit revision ' + revision);
+execFileSync(process.execPath, ['scripts/generate-registry.mjs'], { cwd: upstream });
+const require = createRequire(join(upstream, 'package.json'));
+const { build, createServer } = await import(pathToFileURL(require.resolve('vite')));
+const work = await mkdtemp(join(upstream, '.ir-tools-'));
+const config = {
+  root: upstream,
+  configFile: false,
+  publicDir: false,
+  resolve: { alias: { '@': join(upstream, 'src') } },
+  define: { 'process.env.NODE_ENV': '"production"' },
+  oxc: { jsx: { runtime: 'automatic', development: false } },
+};
+function vendorPaths() {
+  return {
+    name: 'ir-tool-vendor-path',
+    enforce: 'pre',
+    transform(source, id) {
+      if (id.endsWith('/src/lib/vendor/urls.ts'))
+        return source.replace("const BASE = '/vendor'", "const BASE = '/ir-tools/assets/vendor'");
+    },
+  };
+}
+
+async function installAssets(output, staging) {
+  const installed = join(project, 'assets');
+  const backup = join(staging, 'previous');
+  const lock = join(project, '.ir-asset-install');
+  await mkdir(lock);
+  try {
+    try {
+      await rename(installed, backup);
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+    try {
+      await rename(output, installed);
+    } catch (error) {
+      try {
+        await rename(backup, installed);
+      } catch (restoreError) {
+        if (restoreError.code !== 'ENOENT') throw restoreError;
+      }
+      throw error;
+    }
+  } finally {
+    await rm(lock, { recursive: true });
+  }
+}
+
+const staging = await mkdtemp(join(project, '.ir-assets-'));
+const output = join(staging, 'next');
+try {
+  const server = await createServer({
+    ...config,
+    server: { middlewareMode: true, hmr: false, watch: null },
+  });
+  const entries = [];
+  try {
+    const { toolRuntime, getToolById } = await server.ssrLoadModule('/src/site/registry.ts');
+    const catalog = await readFile(join(project, 'catalog.tsv'), 'utf8');
+    for (const row of catalog.trimEnd().split(/\r?\n/)) {
+      const [slug, title, id, family] = row.split('\t');
+      const local = id.startsWith('local/');
+      const runtime = local ? { title, id: slug } : toolRuntime(getToolById(id));
+      const source = local ? './' + id.slice(6) + '.jsx' : '@/tools/' + runtime.host + '/Tool.tsx';
+      entries.push(
+        JSON.stringify(slug) +
+          ': {family:' +
+          JSON.stringify(family) +
+          ',title:' +
+          JSON.stringify(title) +
+          ',runtime:' +
+          JSON.stringify(runtime) +
+          ', load:()=>import(' +
+          JSON.stringify(source) +
+          ')}',
+      );
+    }
+  } finally {
+    await server.close();
+  }
+  await cp(frontend, work, { recursive: true });
+  await writeFile(join(work, 'registry.js'), 'export default {\n' + entries.join(',\n') + '\n};\n');
+  await build({
+    ...config,
+    base: '/ir-tools/assets/',
+    plugins: [vendorPaths()],
+    worker: { format: 'es', plugins: () => [vendorPaths()] },
+    build: {
+      outDir: output,
+      emptyOutDir: true,
+      target: 'es2022',
+      cssCodeSplit: false,
+      rolldownOptions: {
+        input: join(work, 'entry.jsx'),
+        output: {
+          entryFileNames: 'tools.js',
+          chunkFileNames: 'modules/[name]-[hash].js',
+          assetFileNames: (asset) =>
+            asset.names.includes('style.css') ? 'tools.css' : 'media/[name]-[hash][extname]',
+        },
+      },
+    },
+  });
+  execFileSync(process.execPath, ['scripts/copy-vendor.mjs', '--quiet'], { cwd: upstream });
+  for (const engine of ['heif', 'pdfjs']) {
+    await cp(join(upstream, 'public/vendor', engine), join(output, 'vendor', engine), {
+      recursive: true,
+    });
+  }
+  execFileSync(process.execPath, ['scripts/generate-licenses.mjs', '--quiet'], { cwd: upstream });
+  await cp(
+    join(upstream, 'public/notices/THIRD-PARTY-NOTICES.txt'),
+    join(output, 'Dependency-Licenses.txt'),
+  );
+  await cp(join(upstream, 'LICENSE'), join(output, 'OpenJellyKit-LICENSE.txt'));
+  await installAssets(output, staging);
+  await rm(join(staging, 'previous'), { recursive: true, force: true });
+} finally {
+  await rm(work, { recursive: true, force: true });
+  if (!existsSync(join(staging, 'previous'))) await rm(staging, { recursive: true, force: true });
+}

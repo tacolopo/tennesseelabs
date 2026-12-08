@@ -1,0 +1,134 @@
+jwt-decoder	JWT Decoder	code/jwt-decoder	encoding
+regex-tester	Regex Tester	local/regex	regex
+diff-checker	Diff Checker	local/diff	comparison
+base64	Base64 Encoder & Decoder	code/base64	encoding
+http-client	HTTP Client	local/http	request
+regex-library	Regex Library	code/regex-pattern-library	regex
+uuid-generator	UUID Generator	local/uuid	identifiers
+json-formatter	JSON Formatter	local/json	json
+json-studio	JSON Studio	local/json	json
+sql-formatter	SQL Formatter	code/sql-formatter	formats
+curl-generator	cURL Generator	code/curl-generator	request
+curl-converter	cURL Converter	code/curl-converter	request
+subnet-calculator	Subnet Calculator	code/subnet-calculator	network
+chmod-calculator	Chmod Calculator	code/chmod-calculator	-
+timestamp-converter	Timestamp Converter	local/time	-
+hash-generator	Hash Generator	security/hash-generator	-
+cron-helper	Cron Expression Helper	code/cron-expression-helper	-
+yaml-json	YAML to JSON Converter	data/yaml-json-converter	json
+regex-match-extractor	Regex Match Extractor	code/regex-match-extractor	regex
+json-to-typescript	JSON To TypeScript	code/json-to-typescript	json-edits
+base64-decode	Base64 Decode	code/base64-decoder	encoding
+url-encoder	URL Encoder	code/url-encoder	encoding
+url-decoder	URL Decoder	code/url-decoder	encoding
+html-entities	HTML Entities Encoder	code/html-entity-encoder	encoding
+html-decode	HTML Decode	code/html-entity-decoder	encoding
+nanoid-generator	NanoID Generator	code/nanoid-generator	identifiers
+sql-minifier	SQL Minifier	code/sql-minifier	formats
+yaml-formatter	YAML Formatter	data/yaml-formatter	json
+xml-formatter	XML Formatter	data/xml-formatter	formats
+xml-validator	XML Validator	data/xml-validator	formats
+http-status	HTTP Status Codes	code/http-status-codes	-
+mime-lookup	MIME Lookup	files/mime-type-lookup	-
+user-agent	User-Agent Parser	code/user-agent-parser	-
+browser-info	Browser Info	code/browser-info	-
+keyboard-tester	Keyboard Tester	code/keyboard-event-inspector	-
+hex-encoder	Hex Encoder	code/text-to-hex	encoding
+hex-decoder	Hex Decoder	code/hex-to-text	encoding
+binary-converter	Binary Converter	code/text-to-binary	encoding
+ascii-converter	ASCII Converter	code/text-to-ascii-codes	encoding
+octal-converter	Octal Converter	code/text-to-octal	encoding
+unicode-converter	Unicode Converter	code/unicode-escape-converter	encoding
+code-point-converter	Code Point Converter	code/unicode-code-points	encoding
+base32-encoder	Base32 Encoder	code/base32-codec	encoding
+rot13	ROT13	text/rot13	encoding
+morse-code	Morse Code	text/morse-code-translator	encoding
+unicode-inspector	Unicode Inspector	code/unicode-character-inspector	encoding
+json-minifier	JSON Minifier	local/json	json
+json-sort-keys	JSON Sort Keys	data/json-sort-keys	json-edits
+json-flatten	JSON Flatten	data/json-flatten	json-edits
+json-unflatten	JSON Unflatten	data/json-unflatten	json-edits
+json-escape	JSON Escape	data/json-string-escape	json-edits
+json-unescape	JSON Unescape	data/json-string-unescape	json-edits
+json-path	JSON Path	data/jsonpath-tester	json-edits
+url-parser	URL Parser	code/url-parser	query
+url-cleaner	URL Cleaner	code/tracking-link-cleaner	query
+utm-cleaner	UTM Cleaner	code/utm-remover	query
+query-string-builder	Query String Builder	code/query-string-builder	query
+query-string-parser	Query String Parser	code/query-string-parser	query
+utm-builder	UTM Builder	code/utm-link-builder	query
+fetch-generator	Fetch Generator	code/fetch-code-generator	request
+axios-generator	Axios Generator	code/axios-code-generator	request
+httpie-generator	HTTPie Generator	code/httpie-command-generator	request
+http-headers-reference	HTTP Headers Reference	code/http-headers-reference	-
+git-commands	Git Commands	code/git-command-reference	-
+ascii-table	ASCII Table	code/ascii-table	encoding
+gitignore-generator	.gitignore Generator	code/gitignore-generator	-
+conventional-commit	Conventional Commit	code/conventional-commit-builder	-
+git-branch-name	Git Branch Name	code/git-branch-name-generator	-
+semver-calculator	SemVer Calculator	code/semver-calculator	-
+semver-parser	SemVer Parser	code/semver-parser	-
+github-url-parser	GitHub URL Parser	code/github-url-parser	-
+csv-to-sql	CSV To SQL	data/csv-to-sql	sql
+json-to-sql	JSON To SQL	data/json-to-sql	sql
+sql-insert-generator	SQL Insert Generator	data/sql-insert-generator	sql
+sql-in-clause	SQL In Clause	data/sql-in-clause-generator	sql
+mock-data-generator	Mock Data Generator	data/mock-data-generator	mock
+mock-json	Mock JSON	data/mock-json-generator	mock
+mock-csv	Mock CSV	data/mock-csv-generator	mock
+html-formatter	HTML Formatter	code/html-formatter	formats
+html-minifier	HTML Minifier	code/html-minifier	formats
+css-formatter	CSS Formatter	code/css-formatter	formats
+css-minifier	CSS Minifier	code/css-minifier	formats
+html-playground	HTML Playground	local/playground	play
+css-playground	CSS Playground	local/playground	play
+javascript-playground	JavaScript Playground	local/playground	play
+regex-escape	Regex Escape	code/regex-escape	regex
+regex-splitter	Regex Splitter	code/regex-splitter	regex
+jwt-generator	JWT Generator	security/jwt-generator	encoding
+cidr-splitter	CIDR Splitter	code/subnet-splitter	network
+ip-range-to-cidr	IP Range To CIDR	code/ip-range-to-cidr	network
+ipv6-calculator	IPv6 Calculator	code/ipv6-calculator	network
+ip-converter	IP Converter	code/ip-address-converter	network
+code-to-image	Code To Image	code/code-to-image	graphics
+favicon-generator	Favicon Generator	image/favicon-generator	graphics
+app-icon-generator	App Icon Generator	image/app-icon-generator	graphics
+sprite-sheet-generator	Sprite Sheet Generator	image/sprite-sheet-generator	graphics
+placeholder-image	Placeholder Image	image/placeholder-image-generator	-
+image-to-base64	Image To Base64	image/image-to-base64	-
+html-to-pdf	HTML To PDF	pdf/html-to-pdf	-
+json-validator	JSON Validator	data/json-validator	json
+json-viewer	JSON Viewer	local/json	json
+json-schema	JSON Schema	data/json-schema-generator	json
+json-diff	JSON Diff	local/diff	comparison
+unix-timestamp	Unix Timestamp Tool	local/time	-
+camel-case	Camel Case	text/camel-case	case
+pascal-case	Pascal Case	text/pascal-case	case
+snake-case	Snake Case	text/snake-case	case
+kebab-case	Kebab Case	text/kebab-case	case
+slug-generator	Slug Generator	text/slug-generator	case
+whitespace-visualizer	Whitespace Visualizer	text/whitespace-visualizer	case
+constant-case	Constant Case	text/constant-case	case
+dot-case	Dot Case	text/dot-case	case
+path-case	Path Case	text/path-case	case
+lowercase	Lowercase	text/lowercase	case
+uppercase	Uppercase	text/uppercase	case
+title-case	Title Case	text/title-case	case
+sentence-case	Sentence Case	text/sentence-case	case
+color-tools	Color Tools	design/color-converter	colors
+contrast-checker	Contrast Checker	design/contrast-checker	colors
+clamp-generator	Clamp Generator	design/css-clamp-generator	layout
+hex-viewer	Hex Viewer	files/hex-viewer	-
+px-to-rem	PX To REM	design/px-rem-em-converter	layout
+viewport-calculator	Viewport Calculator	design/viewport-unit-calculator	layout
+grid-calculator	Grid Calculator	local/grid	layout
+golden-ratio	Golden Ratio	design/golden-ratio-calculator	layout
+number-base-converter	Number Base Converter	calc/number-base-converter	-
+random-string	Random String	local/random	-
+secret-generator	Secret Generator	local/random	-
+file-hash	File Hash	security/file-checksum	-
+totp-generator	TOTP Generator	security/totp-generator	-
+key-pair-generator	Key Pair Generator	security/key-pair-generator	keys
+ssh-key-generator	SSH Key Generator	security/ssh-key-generator	keys
+rsa-key-generator	RSA Key Generator	security/rsa-key-generator	keys
+og-image-maker	OG Image Maker	local/artwork	-

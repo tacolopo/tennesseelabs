@@ -1,0 +1,36 @@
+import { diffJson } from '@/tools/data/json-diff/logic';
+import { createTwoFilesPatch, diffLines } from 'diff';
+
+function canonical(value) {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (value && typeof value === 'object')
+    return Object.fromEntries(
+      Object.keys(value)
+        .sort()
+        .map((key) => [key, canonical(value[key])]),
+    );
+  return value;
+}
+globalThis.onmessage = ({ data }) => {
+  try {
+    const text = (value) =>
+      data.semantic ? JSON.stringify(canonical(JSON.parse(value)), null, 2) : value;
+    const before = text(data.before),
+      after = text(data.after);
+    const options = {
+      ignoreWhitespace: data.spaces,
+      ignoreCase: data.caseInsensitive,
+      timeout: 1500,
+    };
+    const changes = diffLines(before, after, options);
+    if (!changes) throw new Error('The comparison exceeded the time limit.');
+    const patch = createTwoFilesPatch('original', 'modified', before, after, undefined, undefined, options);
+    if (patch === undefined) throw new Error('The patch exceeded the time limit.');
+    const fields = data.semantic
+      ? diffJson(JSON.parse(data.before), JSON.parse(data.after), 'match').changes
+      : null;
+    globalThis.postMessage({ changes, patch, fields });
+  } catch (error) {
+    globalThis.postMessage({ error: error.message });
+  }
+};

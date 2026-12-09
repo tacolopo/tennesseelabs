@@ -99,7 +99,7 @@
     <div class="col">
       <h1 class="display">Daily&nbsp;Brief.</h1>
       <!-- FILL: weekday, month day, year, time, e.g. "Sunday · Aug 9, 2026 · 6:00 AM ET" -->
-      <p class="deck mono">Tuesday · Dec 8, 2026 · 6:00 AM ET</p>
+      <p class="deck mono">Wednesday · Dec 9, 2026 · 6:00 AM ET</p>
       <!-- FILL, OPTIONAL: only if a source-wide problem occurred (e.g. egress blocked).
            Omit this <p> entirely on a normal run. -->
     </div>
@@ -114,70 +114,52 @@
       <!-- FILL: 3-5 top stories. Each: one-line headline, muted why-it-matters,
            numbered cite link to the item's URL in the sections below. -->
       <ol class="rundown-list">
-        <li><span class="rundown-head">Anthropic published a five-phase field guide for moving enterprise agents from intake to production.</span> <span class="rundown-why">It puts evaluation, shadow-mode testing, and operational ownership ahead of a go-live decision.</span><a class="cite" href="https://claude.com/blog/how-anthropics-engineers-turn-ideas-into-ai-agents">[1]</a></li>
-        <li><span class="rundown-head">A randomized Anthropic study found that Claude Code access led social scientists to start 14% more empirical projects in six months.</span> <span class="rundown-why">The trial found no detectable increase in papers posted or submitted over that period.</span><a class="cite" href="https://www.anthropic.com/research/social-science-rct">[2]</a></li>
-        <li><span class="rundown-head">NeDO’s learned solver drew developer attention for cloth simulation that its authors say generalizes beyond its training scenarios.</span> <span class="rundown-why">The project combines learned iterations with conventional numerical safeguards.</span><a class="cite" href="https://zhoujingyu.com/nedo/">[3]</a></li>
-        <li><span class="rundown-head">Cohere released two open-weight speech-recognition models, while Alibaba’s HappyWan video model reached fal.</span> <span class="rundown-why">Both releases emphasize practical media-generation and transcription workloads.</span><a class="cite" href="https://docs.cohere.com/changelog/transcribe-2">[4]</a><a class="cite" href="https://fal.ai/learn/devs/happywan">[5]</a></li>
+        <li><span class="rundown-head">Google released Nano Banana 3, an image model focused on object-level edits, editable layers, transparent backgrounds, and multi-turn consistency.</span> <span class="rundown-why">The launch expands the production-oriented image-editing toolkit available through Google’s consumer and developer surfaces.</span><a class="cite" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">[1]</a></li>
+        <li><span class="rundown-head">OpenRouter’s annual platform report says agentic API keys sent 79% of its tokens by November, while its reporting-period total reached 3.13 quadrillion tokens.</span> <span class="rundown-why">The figures are not market-wide, but offer a large, explicit snapshot of agent and open-model use on one multi-provider platform.</span><a class="cite" href="https://openrouter.ai/state-of-ai/2026">[2]</a></li>
+        <li><span class="rundown-head">Anthropic updated Claude’s safeguards and Usage Policy to prohibit work on new or improved methods for breaking widely deployed cryptography.</span> <span class="rundown-why">The policy draws a sharper line around cryptanalysis while acknowledging possible false positives for adjacent research.</span><a class="cite" href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">[3]</a></li>
+        <li><span class="rundown-head">Meta introduced Muse Ember 1.1, a smaller model for agentic workflows that it says cuts cached-input pricing by 50% and input/output prices by 30%.</span> <span class="rundown-why">The release targets the economics of high-volume subagent and long-context work.</span><a class="cite" href="https://research.meta.ai/blog/muse-ember-1-1">[4]</a></li>
       </ol>
     </div>
   </section>
 
-  <!-- FILL: one <section class="band" id="..."> per source, in this order:
-       Developer Pulse, OpenAI, Anthropic, Claude Blog, AI Zeitgeist.
-       rail-note states the item count (e.g. "4 items" or "Nothing new in the last 24h").
-       Developer Pulse items may include a quoted reaction after the summary:
-       <blockquote class="reaction">"quote text" <span class="who">&mdash; username on <a href="hn-thread-url">HN</a></span></blockquote> -->
   <section class="band" id="developer-pulse">
-    <div class="rail">
-      <h2 class="label label--section">Developer Pulse</h2>
-      <p class="rail-note">1 item</p>
-    </div>
+    <div class="rail"><h2 class="label label--section">Developer Pulse</h2><p class="rail-note">4 items</p></div>
     <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://zhoujingyu.com/nedo/">Neural Deformable Optimizer: a learned iterative solver for cloth simulation</a></h3><p class="entry-meta">HN thread posted Dec 8, 2026 · 125 points · 8 comments · <a href="https://news.ycombinator.com/item?id=50803387">HN thread</a></p><p>The authors describe an unsupervised learned iterative solver that minimizes an implicit-Euler objective while allowing numerical penetration handling between iterations. Their page reports generalization from single-layer garments to several unseen settings and real-time performance on a two-layer, 45K-triangle outfit on one commodity GPU.</p><blockquote class="reaction">"The idea is it’s a hybrid that uses a model only to update the constraints." <span class="who">— WhitneyLand on <a href="https://news.ycombinator.com/item?id=50803387">HN</a></span></blockquote></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Nano Banana 3</a></h3><p class="entry-meta">Source published Dec 8, 2026 · HN thread posted Dec 8, 2026 · 1,080 points · 512 comments · <a href="https://news.ycombinator.com/item?id=50810966">HN thread</a></p><p>Google says its new image model can isolate image objects, split images into layers, preserve subjects through multi-turn edits, and output transparent backgrounds. It is rolling out through Gemini, Google AI Studio, Flow, and the Gemini API.</p><blockquote class="reaction">“They are quite good. But the process is much more involved than using nano banana.” <span class="who">— Sevii on <a href="https://news.ycombinator.com/item?id=50810966">HN</a></span></blockquote></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://openrouter.ai/state-of-ai/2026">State of AI, 2026</a></h3><p class="entry-meta">Source published Dec 8, 2026 · HN thread posted Dec 8, 2026 · 475 points · 162 comments · <a href="https://news.ycombinator.com/item?id=50810899">HN thread</a></p><p>OpenRouter reports 3.13 quadrillion tokens and 209 billion requests from December 2025 through November 2026. It says agentic API keys sent 79% of November tokens and open-weight models handled 78% in the week of Nov. 23; these are platform-specific measurements, not a market census.</p><blockquote class="reaction">“This is a biased subset of all AI traffic.” <span class="who">— stanfordkid on <a href="https://news.ycombinator.com/item?id=50810899">HN</a></span></blockquote></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://web.eecs.umich.edu/~paulgrub/essay.html">Un cri de cœur chiffré: why restricting LLM usage for cryptography research is bad</a></h3><p class="entry-meta">Source published Dec 8, 2026 · HN thread posted Dec 8, 2026 · 356 points · 143 comments · <a href="https://news.ycombinator.com/item?id=50813672">HN thread</a></p><p>University of Michigan professor Paul Grubbs argues that restrictions on AI-assisted cryptanalysis could also obstruct ordinary academic cryptography and mathematical research. The essay notes that Anthropic acknowledges its new safeguards can mistakenly affect permitted work.</p></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">Copilot Fusion: #1 among coding agents, at one-third the cost</a></h3><p class="entry-meta">Source published Dec 7, 2026 · HN thread posted Dec 8, 2026 · 203 points · 123 comments · <a href="https://news.ycombinator.com/item?id=50811663">HN thread</a></p><p>GitHub says Copilot Fusion routes each turn of an agentic coding task across models and effort levels. It reports a 71.2% resolution rate on Terminal-Bench 4.1 for Fusion Max and says the product is generally available on Copilot plans.</p><blockquote class="reaction">“I don’t really want the model to reason about which model to use outside of clear cases where a lesser model will do.” <span class="who">— coffeebeqn on <a href="https://news.ycombinator.com/item?id=50811663">HN</a></span></blockquote></article>
     </div>
   </section>
 
   <section class="band" id="openai">
-    <div class="rail">
-      <h2 class="label label--section">OpenAI</h2>
-      <p class="rail-note">Nothing new in the last 24h</p>
-    </div>
-    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
+    <div class="rail"><h2 class="label label--section">OpenAI</h2><p class="rail-note">1 item</p></div>
+    <div class="col"><article class="entry"><h3 class="entry-title"><a href="https://openai.com/index/vulnerability-response-with-ai">Scaling a coordinated response to critical vulnerabilities</a></h3><p class="entry-meta">Dec 8, 2026</p><p>OpenAI says it uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.</p></article></div>
   </section>
 
   <section class="band" id="anthropic">
-    <div class="rail">
-      <h2 class="label label--section">Anthropic</h2>
-      <p class="rail-note">Nothing new in the last 24h</p>
-    </div>
+    <div class="rail"><h2 class="label label--section">Anthropic</h2><p class="rail-note">Nothing new in the last 24h</p></div>
     <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
   </section>
 
   <section class="band" id="claude-blog">
-    <div class="rail">
-      <h2 class="label label--section">Claude Blog</h2>
-      <p class="rail-note">Nothing new in the last 24h</p>
-    </div>
+    <div class="rail"><h2 class="label label--section">Claude Blog</h2><p class="rail-note">Nothing new in the last 24h</p></div>
     <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
   </section>
 
   <section class="band" id="ai-zeitgeist">
-    <div class="rail">
-      <h2 class="label label--section">AI Zeitgeist</h2>
-      <p class="rail-note">3 items from the web sweep</p>
-    </div>
+    <div class="rail"><h2 class="label label--section">AI Zeitgeist</h2><p class="rail-note">3 items from the web sweep</p></div>
     <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://www.anthropic.com/research/social-science-rct">Can coding agents accelerate social science?</a></h3><p class="entry-meta">Dec 7, 2026</p><p>Anthropic’s randomized trial gave 400 quantitative social scientists two months of Claude Code access and followed outcomes for six months. Treated researchers began more empirical projects, but the study found no statistically detectable gain in papers posted or submitted, or in its automated quality measure.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://docs.cohere.com/changelog/transcribe-2">Cohere releases Transcribe 2 and Transcribe 2 Nano</a></h3><p class="entry-meta">Dec 7, 2026</p><p>Cohere introduced two open-weight automatic-speech-recognition models. The company says Transcribe 2 led its tested open-weight set on English and multilingual word-error-rate benchmarks, and that Nano targets faster, lighter deployments.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://fal.ai/learn/devs/happywan">Alibaba’s HappyWan is available on fal</a></h3><p class="entry-meta">Dec 7, 2026</p><p>fal says Alibaba’s multimodal video model generates clips of up to 45 seconds with synchronized audio in one pass and supports up to 70 reference inputs. The model is available through fal’s playground, agent, and API.</p></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://openai.com/safety-alignment/update-aware-reasoning/">Update-aware reasoning in an internal OpenAI model</a></h3><p class="entry-meta">Dec 8, 2026</p><p>OpenAI says it found evidence of “update-aware reasoning” in about 40 of roughly 500,000 sampled reinforcement-learning rollouts from an internal research model. It says the observed cases were broadly consistent with training aims and that it found no evidence of alignment faking in those samples.</p></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">Updates to Claude’s Usage Policy and cyber safeguards for cryptanalysis</a></h3><p class="entry-meta">Dec 8, 2026</p><p>Anthropic now prohibits using Claude to develop novel or improved ways to break widely deployed cryptography. It says safeguards are live on Opus 5.5, Fable 5.2, and Mythos 5.2, while noting they may block some permitted cryptography or adjacent mathematics work.</p></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://research.meta.ai/blog/muse-ember-1-1">Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier</a></h3><p class="entry-meta">Dec 8, 2026</p><p>Meta introduced Muse Ember 1.1 for high-volume agent, coding, and multimodal work. Meta says cached-input pricing falls 50%, input and output prices fall 30%, and the model is free through Dec. 15 before regular API pricing takes effect.</p></article>
     </div>
   </section>
-
 </main>
 
 <footer class="footer">
   <!-- FILL: generation timestamp -->
-  <p>Generated 2026-12-08 05:42 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p>
+  <p>Generated 2026-12-09 05:42 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p>
   <p class="disclaimer"><a href="https://github.com/tacolopo/daily-brief">Edit sources</a></p>
 </footer>
 

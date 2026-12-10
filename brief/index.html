@@ -14,154 +14,46 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
 <link rel="stylesheet" href="https://tennesseelabs.com/styles.css">
 <style>
-  /* Daily Brief — extends styles.css tokens; scoped to this page only */
-  .deck.mono {
-    font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.02em;
-    color: var(--ink-2);
-  }
-  .notice {
-    margin-top: 1.1rem; padding: 0.85rem 1rem;
-    background: var(--card); border: 1px solid var(--rule);
-    border-left: 2px solid var(--negated);
-    font-size: 0.875rem; line-height: 1.55; color: var(--ink-2);
-    max-width: var(--measure);
-  }
-
+  .deck.mono { font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.02em; color: var(--ink-2); }
+  .notice { margin-top: 1.1rem; padding: 0.85rem 1rem; background: var(--card); border: 1px solid var(--rule); border-left: 2px solid var(--negated); font-size: 0.875rem; line-height: 1.55; color: var(--ink-2); max-width: var(--measure); }
   .rundown-list { counter-reset: rundown; margin: 0; padding: 0; list-style: none; display: grid; gap: 1.1rem; }
   .rundown-list li { padding-left: 1.7rem; position: relative; max-width: var(--measure); }
-  .rundown-list li::before {
-    content: counter(rundown); counter-increment: rundown;
-    position: absolute; left: 0; top: 0.15rem;
-    font-family: var(--mono); font-size: 0.75rem; color: var(--accent);
-  }
-  .rundown-head { font-weight: 500; }
-  .rundown-why { color: var(--ink-2); }
-  .cite {
-    font-family: var(--mono); font-size: 0.75em; color: var(--accent);
-    vertical-align: super; margin-left: 0.2rem; text-decoration: none;
-  }
-  .cite:hover { text-decoration: underline; }
-
-  .entry-meta {
-    margin: -0.15rem 0 0.55rem; font-family: var(--mono); font-size: 0.75rem;
-    color: var(--ink-3); letter-spacing: 0.01em;
-  }
-  .entry-title a { color: var(--ink); text-decoration: none; }
-  .entry-title a:hover { color: var(--accent); }
-
-  .reaction {
-    margin: 0.85rem 0 0; padding-left: 0.9rem;
-    border-left: 2px solid var(--accent);
-    font-family: var(--serif); font-style: italic; font-size: 0.95rem;
-    color: var(--ink-2); line-height: 1.5;
-  }
-  .reaction .who {
-    display: block; margin-top: 0.3rem;
-    font-family: var(--mono); font-style: normal; font-size: 0.7rem;
-    color: var(--ink-3); letter-spacing: 0.02em;
-  }
-  .reaction .who a { color: var(--ink-3); }
-
-  .empty, .fail {
-    margin: 0; padding-left: 1rem; max-width: var(--measure);
-    border-left: 1.5px dashed var(--negated);
-    color: var(--ink-3); font-size: 0.9rem;
-  }
-  .fail { color: var(--ink-2); }
-  .fail::before { content: "\26A0  "; }
+  .rundown-list li::before { content: counter(rundown); counter-increment: rundown; position: absolute; left: 0; top: 0.15rem; font-family: var(--mono); font-size: 0.75rem; color: var(--accent); }
+  .rundown-head { font-weight: 500; }.rundown-why { color: var(--ink-2); }.cite { font-family: var(--mono); font-size: 0.75em; color: var(--accent); vertical-align: super; margin-left: 0.2rem; text-decoration: none; }.cite:hover { text-decoration: underline; }
+  .entry-meta { margin: -0.15rem 0 0.55rem; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); letter-spacing: 0.01em; }.entry-title a { color: var(--ink); text-decoration: none; }.entry-title a:hover { color: var(--accent); }
+  .reaction { margin: 0.85rem 0 0; padding-left: 0.9rem; border-left: 2px solid var(--accent); font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--ink-2); line-height: 1.5; }.reaction .who { display: block; margin-top: 0.3rem; font-family: var(--mono); font-style: normal; font-size: 0.7rem; color: var(--ink-3); letter-spacing: 0.02em; }.reaction .who a { color: var(--ink-3); }
+  .empty, .fail { margin: 0; padding-left: 1rem; max-width: var(--measure); border-left: 1.5px dashed var(--negated); color: var(--ink-3); font-size: 0.9rem; }.fail { color: var(--ink-2); }.fail::before { content: "\26A0  "; }
 </style>
 </head>
 <body>
-
-<header class="masthead">
-  <a class="wordmark" href="https://tennesseelabs.com/" target="_self">
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <g fill="none" stroke-linecap="square">
-        <path d="M4 10H28" stroke="currentColor" stroke-width="2.4"/>
-        <path d="M7 16V22H21V16" class="mark-span" stroke-width="2.6"/>
-      </g>
-    </svg>
-    <span>Tennessee&nbsp;Labs</span>
-  </a>
-  <nav class="nav" aria-label="Sections">
-    <a href="https://tennesseelabs.com/" target="_self">Home</a>
-    <a href="https://github.com/tacolopo/daily-brief">Sources</a>
-  </nav>
-</header>
-
+<header class="masthead"><a class="wordmark" href="https://tennesseelabs.com/" target="_self"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="square"><path d="M4 10H28" stroke="currentColor" stroke-width="2.4"/><path d="M7 16V22H21V16" class="mark-span" stroke-width="2.6"/></g></svg><span>Tennessee&nbsp;Labs</span></a><nav class="nav" aria-label="Sections"><a href="https://tennesseelabs.com/" target="_self">Home</a><a href="https://github.com/tacolopo/daily-brief">Sources</a></nav></header>
 <main id="top">
-
-  <section class="band band--hero">
-    <div class="rail">
-      <p class="label">AI / Tech<br>Morning brief</p>
-      <p class="rail-note">Regenerated every morning. Every line cites its source; failed fetches are shown, never guessed.</p>
-    </div>
-    <div class="col">
-      <h1 class="display">Daily&nbsp;Brief.</h1>
-      <!-- FILL: weekday, month day, year, time, e.g. "Sunday · Aug 9, 2026 · 6:00 AM ET" -->
-      <p class="deck mono">Wednesday · Dec 9, 2026 · 6:00 AM ET</p>
-      <!-- FILL, OPTIONAL: only if a source-wide problem occurred (e.g. egress blocked).
-           Omit this <p> entirely on a normal run. -->
-    </div>
-  </section>
-
-  <section class="band" id="rundown">
-    <div class="rail">
-      <h2 class="label label--section">Rundown</h2>
-      <p class="rail-note">Three to five top stories, synthesized across the sections below.</p>
-    </div>
-    <div class="col">
-      <!-- FILL: 3-5 top stories. Each: one-line headline, muted why-it-matters,
-           numbered cite link to the item's URL in the sections below. -->
-      <ol class="rundown-list">
-        <li><span class="rundown-head">Google released Nano Banana 3, an image model focused on object-level edits, editable layers, transparent backgrounds, and multi-turn consistency.</span> <span class="rundown-why">The launch expands the production-oriented image-editing toolkit available through Google’s consumer and developer surfaces.</span><a class="cite" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">[1]</a></li>
-        <li><span class="rundown-head">OpenRouter’s annual platform report says agentic API keys sent 79% of its tokens by November, while its reporting-period total reached 3.13 quadrillion tokens.</span> <span class="rundown-why">The figures are not market-wide, but offer a large, explicit snapshot of agent and open-model use on one multi-provider platform.</span><a class="cite" href="https://openrouter.ai/state-of-ai/2026">[2]</a></li>
-        <li><span class="rundown-head">Anthropic updated Claude’s safeguards and Usage Policy to prohibit work on new or improved methods for breaking widely deployed cryptography.</span> <span class="rundown-why">The policy draws a sharper line around cryptanalysis while acknowledging possible false positives for adjacent research.</span><a class="cite" href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">[3]</a></li>
-        <li><span class="rundown-head">Meta introduced Muse Ember 1.1, a smaller model for agentic workflows that it says cuts cached-input pricing by 50% and input/output prices by 30%.</span> <span class="rundown-why">The release targets the economics of high-volume subagent and long-context work.</span><a class="cite" href="https://research.meta.ai/blog/muse-ember-1-1">[4]</a></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="band" id="developer-pulse">
-    <div class="rail"><h2 class="label label--section">Developer Pulse</h2><p class="rail-note">4 items</p></div>
-    <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Nano Banana 3</a></h3><p class="entry-meta">Source published Dec 8, 2026 · HN thread posted Dec 8, 2026 · 1,080 points · 512 comments · <a href="https://news.ycombinator.com/item?id=50810966">HN thread</a></p><p>Google says its new image model can isolate image objects, split images into layers, preserve subjects through multi-turn edits, and output transparent backgrounds. It is rolling out through Gemini, Google AI Studio, Flow, and the Gemini API.</p><blockquote class="reaction">“They are quite good. But the process is much more involved than using nano banana.” <span class="who">— Sevii on <a href="https://news.ycombinator.com/item?id=50810966">HN</a></span></blockquote></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://openrouter.ai/state-of-ai/2026">State of AI, 2026</a></h3><p class="entry-meta">Source published Dec 8, 2026 · HN thread posted Dec 8, 2026 · 475 points · 162 comments · <a href="https://news.ycombinator.com/item?id=50810899">HN thread</a></p><p>OpenRouter reports 3.13 quadrillion tokens and 209 billion requests from December 2025 through November 2026. It says agentic API keys sent 79% of November tokens and open-weight models handled 78% in the week of Nov. 23; these are platform-specific measurements, not a market census.</p><blockquote class="reaction">“This is a biased subset of all AI traffic.” <span class="who">— stanfordkid on <a href="https://news.ycombinator.com/item?id=50810899">HN</a></span></blockquote></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://web.eecs.umich.edu/~paulgrub/essay.html">Un cri de cœur chiffré: why restricting LLM usage for cryptography research is bad</a></h3><p class="entry-meta">Source published Dec 8, 2026 · HN thread posted Dec 8, 2026 · 356 points · 143 comments · <a href="https://news.ycombinator.com/item?id=50813672">HN thread</a></p><p>University of Michigan professor Paul Grubbs argues that restrictions on AI-assisted cryptanalysis could also obstruct ordinary academic cryptography and mathematical research. The essay notes that Anthropic acknowledges its new safeguards can mistakenly affect permitted work.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">Copilot Fusion: #1 among coding agents, at one-third the cost</a></h3><p class="entry-meta">Source published Dec 7, 2026 · HN thread posted Dec 8, 2026 · 203 points · 123 comments · <a href="https://news.ycombinator.com/item?id=50811663">HN thread</a></p><p>GitHub says Copilot Fusion routes each turn of an agentic coding task across models and effort levels. It reports a 71.2% resolution rate on Terminal-Bench 4.1 for Fusion Max and says the product is generally available on Copilot plans.</p><blockquote class="reaction">“I don’t really want the model to reason about which model to use outside of clear cases where a lesser model will do.” <span class="who">— coffeebeqn on <a href="https://news.ycombinator.com/item?id=50811663">HN</a></span></blockquote></article>
-    </div>
-  </section>
-
-  <section class="band" id="openai">
-    <div class="rail"><h2 class="label label--section">OpenAI</h2><p class="rail-note">1 item</p></div>
-    <div class="col"><article class="entry"><h3 class="entry-title"><a href="https://openai.com/index/vulnerability-response-with-ai">Scaling a coordinated response to critical vulnerabilities</a></h3><p class="entry-meta">Dec 8, 2026</p><p>OpenAI says it uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.</p></article></div>
-  </section>
-
-  <section class="band" id="anthropic">
-    <div class="rail"><h2 class="label label--section">Anthropic</h2><p class="rail-note">Nothing new in the last 24h</p></div>
-    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
-  </section>
-
-  <section class="band" id="claude-blog">
-    <div class="rail"><h2 class="label label--section">Claude Blog</h2><p class="rail-note">Nothing new in the last 24h</p></div>
-    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
-  </section>
-
-  <section class="band" id="ai-zeitgeist">
-    <div class="rail"><h2 class="label label--section">AI Zeitgeist</h2><p class="rail-note">3 items from the web sweep</p></div>
-    <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://openai.com/safety-alignment/update-aware-reasoning/">Update-aware reasoning in an internal OpenAI model</a></h3><p class="entry-meta">Dec 8, 2026</p><p>OpenAI says it found evidence of “update-aware reasoning” in about 40 of roughly 500,000 sampled reinforcement-learning rollouts from an internal research model. It says the observed cases were broadly consistent with training aims and that it found no evidence of alignment faking in those samples.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">Updates to Claude’s Usage Policy and cyber safeguards for cryptanalysis</a></h3><p class="entry-meta">Dec 8, 2026</p><p>Anthropic now prohibits using Claude to develop novel or improved ways to break widely deployed cryptography. It says safeguards are live on Opus 5.5, Fable 5.2, and Mythos 5.2, while noting they may block some permitted cryptography or adjacent mathematics work.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://research.meta.ai/blog/muse-ember-1-1">Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier</a></h3><p class="entry-meta">Dec 8, 2026</p><p>Meta introduced Muse Ember 1.1 for high-volume agent, coding, and multimodal work. Meta says cached-input pricing falls 50%, input and output prices fall 30%, and the model is free through Dec. 15 before regular API pricing takes effect.</p></article>
-    </div>
-  </section>
+  <section class="band band--hero"><div class="rail"><p class="label">AI / Tech<br>Morning brief</p><p class="rail-note">Regenerated every morning. Every line cites its source; failed fetches are shown, never guessed.</p></div><div class="col"><h1 class="display">Daily&nbsp;Brief.</h1><p class="deck mono">Thursday · Dec 10, 2026 · 6:00 AM ET</p></div></section>
+  <section class="band" id="rundown"><div class="rail"><h2 class="label label--section">Rundown</h2><p class="rail-note">Four top stories, synthesized across the sections below.</p></div><div class="col"><ol class="rundown-list">
+    <li><span class="rundown-head">OpenAI published new estimates for the electricity, water, and emissions associated with ChatGPT and Codex queries.</span> <span class="rundown-why">The post foregrounds methodology and limits alongside its per-query figures.</span><a class="cite" href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/">[1]</a></li>
+    <li><span class="rundown-head">Google opened a pilot that lets personal AI Ultra subscribers use Gemini 4 in seven third-party coding agents.</span> <span class="rundown-why">The program runs through January 9 and puts plan-based model access inside existing developer tools.</span><a class="cite" href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/">[2]</a></li>
+    <li><span class="rundown-head">Weight Space Labs introduced Theta, a 3B-parameter foundation model trained directly on neural-network weights.</span> <span class="rundown-why">Its stated goal is to encode networks into a latent representation and decode functional weights back out.</span><a class="cite" href="https://weightspacelabs.ai/theta/">[3]</a></li>
+    <li><span class="rundown-head">Google expanded Gemini agent for business globally and previewed configurable coworker agents called minis.</span> <span class="rundown-why">The release connects multi-step work in Workspace with authorized company data and external cloud platforms.</span><a class="cite" href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/">[4]</a></li>
+  </ol></div></section>
+  <section class="band" id="developer-pulse"><div class="rail"><h2 class="label label--section">Developer Pulse</h2><p class="rail-note">4 items</p></div><div class="col">
+    <article class="entry"><h3 class="entry-title"><a href="https://weightspacelabs.ai/theta/">Theta — a foundation model trained on neural-network weights</a></h3><p class="entry-meta">Source published Dec 8, 2026 · HN thread posted Dec 9, 2026 · 555 points · 180 comments · <a href="https://news.ycombinator.com/item?id=50823377">HN thread</a></p><p>Weight Space Labs describes Theta as a 3B-parameter model trained on 50,000 curated open-weight networks. It encodes a network into a latent embedding and decodes embeddings into functional weights; the release lists 170B training weight tokens.</p><blockquote class="reaction">“Very interesting. I'm struggling a bit to understand exactly what this is. Is it an LLM that generates other LLMs?” <span class="who">— proc0 on <a href="https://news.ycombinator.com/item?id=50823377">HN</a></span></blockquote></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">Kimi K3.1 Pro performs comparably to Claude Mythos 5 on AISI cyber ranges</a></h3><p class="entry-meta">Source published Dec 8, 2026 · HN thread posted Dec 9, 2026 · 423 points · 142 comments · <a href="https://news.ycombinator.com/item?id=50826435">HN thread</a></p><p>The UK AI Security Institute says Kimi K3.1 Pro is the first open-weight model to reach this level on its cyber ranges. Its post says the gap between leading open-weight and closed models has broadly held while open-model cyber capability increased.</p><blockquote class="reaction">“I'm always skeptical of LLM Benchmarks, and have yet to find any kind of satisfactory way to properly gauge the quality of LLMs.” <span class="who">— Systemerror7A69 on <a href="https://news.ycombinator.com/item?id=50826435">HN</a></span></blockquote></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/">Google AI Ultra plan in eligible coding agents</a></h3><p class="entry-meta">Source published Dec 9, 2026 · HN thread posted Dec 9, 2026 · 88 points · 96 comments · <a href="https://news.ycombinator.com/item?id=50830140">HN thread</a></p><p>Google launched a pilot allowing personal Google AI Ultra subscribers to access Gemini 4 models in Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi. The pilot is scheduled to run through January 9, 2027.</p><blockquote class="reaction">“I really like Google Carbon, but it's eyewateringly expensive via API rates.” <span class="who">— Scene_Cast2 on <a href="https://news.ycombinator.com/item?id=50830140">HN</a></span></blockquote></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://github.com/facebookresearch/universal-brain">Meta's Universal Brain Model</a></h3><p class="entry-meta">HN thread posted Dec 10, 2026 · 237 points · 131 comments · <a href="https://news.ycombinator.com/item?id=50832741">HN thread</a></p><p>Meta released code for a single foundation model spanning EEG, MEG, intracranial EEG, fMRI, and fNIRS. The repository says it was pretrained on 113,000 hours of recordings using masked-signal reconstruction and stimulus prediction, then adapted to 74 NeuralBench tasks.</p></article>
+  </div></section>
+  <section class="band" id="openai"><div class="rail"><h2 class="label label--section">OpenAI</h2><p class="rail-note">3 items</p></div><div class="col">
+    <article class="entry"><h3 class="entry-title"><a href="https://openai.com/index/violence-interventions-in-chatgpt">OpenAI and Moonshot partner to introduce earlier interventions for violence-related harm</a></h3><p class="entry-meta">Dec 9, 2026</p><p>OpenAI says the partnership adds in-chat warnings and temporary account pauses to strengthen ChatGPT safeguards aimed at preventing violence-related harm.</p></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://openai.com/index/mazda-openai-automotive-design-astra">How Mazda and OpenAI are rethinking automotive design with Astra</a></h3><p class="entry-meta">Dec 9, 2026</p><p>Mazda and OpenAI describe using AI agents and simulations to test crash components, improve aerodynamics, and inform automotive research.</p></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/">How much water and electricity does AI use?</a></h3><p class="entry-meta">Dec 9, 2026</p><p>OpenAI published research estimating energy, water, and emissions used to answer ChatGPT and Codex queries, with a discussion of methodology and limits.</p></article>
+  </div></section>
+  <section class="band" id="anthropic"><div class="rail"><h2 class="label label--section">Anthropic</h2><p class="rail-note">Nothing new in the last 24h</p></div><div class="col"><p class="empty">Nothing new in the last 24h.</p></div></section>
+  <section class="band" id="claude-blog"><div class="rail"><h2 class="label label--section">Claude Blog</h2><p class="rail-note">1 item</p></div><div class="col"><article class="entry"><h3 class="entry-title"><a href="https://claude.com/resources/articles/async-tools">Keep agents working while they wait for tools</a></h3><p class="entry-meta">Dec 9, 2026</p><p>Claude’s Messages API now supports generally available async tools, and the feature is also available in the public beta of Claude Managed Agents. Applications can signal that a tool result will arrive later so Claude can continue with unrelated work, then receive the result when it is ready.</p></article></div></section>
+  <section class="band" id="ai-zeitgeist"><div class="rail"><h2 class="label label--section">AI Zeitgeist</h2><p class="rail-note">3 items from the web sweep</p></div><div class="col">
+    <article class="entry"><h3 class="entry-title"><a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/">Google expands Gemini agent for business globally</a></h3><p class="entry-meta">Dec 9, 2026</p><p>Google says its Gemini agent is expanding on web and mobile, with Workspace integration for multi-step work and preview access to customizable “minis.” The company says the agent can query Databricks and Snowflake in plain language under authorized access controls.</p></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://claude.com/resources/articles/explore-artifacts">Claude adds Explore for shared artifacts</a></h3><p class="entry-meta">Dec 9, 2026</p><p>Anthropic introduced Explore in beta for eligible Team and Enterprise organizations on web and desktop. The page lets coworkers find shared artifacts and make their own versions; Anthropic also opened a public page for browsing new ideas.</p></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://ir.weride.ai/node/9546/pdf">WeRide unveils GENESIS 2.0 world model</a></h3><p class="entry-meta">Dec 9, 2026</p><p>WeRide says GENESIS 2.0 adds controllable world variables, multi-branch rollout, long-horizon closed-loop simulation, and adversarial stress testing to its physical-AI stack for robotaxis and advanced driver-assistance systems.</p></article>
+  </div></section>
 </main>
-
-<footer class="footer">
-  <!-- FILL: generation timestamp -->
-  <p>Generated 2026-12-09 05:42 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p>
-  <p class="disclaimer"><a href="https://github.com/tacolopo/daily-brief">Edit sources</a></p>
-</footer>
-
+<footer class="footer"><p>Generated 2026-12-10 05:41 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p><p class="disclaimer"><a href="https://github.com/tacolopo/daily-brief">Edit sources</a></p></footer>
 </body>
 </html>

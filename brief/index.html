@@ -14,175 +14,51 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
 <link rel="stylesheet" href="https://tennesseelabs.com/styles.css">
 <style>
-  /* Daily Brief — extends styles.css tokens; scoped to this page only */
-  .deck.mono {
-    font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.02em;
-    color: var(--ink-2);
-  }
-  .notice {
-    margin-top: 1.1rem; padding: 0.85rem 1rem;
-    background: var(--card); border: 1px solid var(--rule);
-    border-left: 2px solid var(--negated);
-    font-size: 0.875rem; line-height: 1.55; color: var(--ink-2);
-    max-width: var(--measure);
-  }
-
+  .deck.mono { font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.02em; color: var(--ink-2); }
+  .notice { margin-top: 1.1rem; padding: 0.85rem 1rem; background: var(--card); border: 1px solid var(--rule); border-left: 2px solid var(--negated); font-size: 0.875rem; line-height: 1.55; color: var(--ink-2); max-width: var(--measure); }
   .rundown-list { counter-reset: rundown; margin: 0; padding: 0; list-style: none; display: grid; gap: 1.1rem; }
   .rundown-list li { padding-left: 1.7rem; position: relative; max-width: var(--measure); }
-  .rundown-list li::before {
-    content: counter(rundown); counter-increment: rundown;
-    position: absolute; left: 0; top: 0.15rem;
-    font-family: var(--mono); font-size: 0.75rem; color: var(--accent);
-  }
-  .rundown-head { font-weight: 500; }
-  .rundown-why { color: var(--ink-2); }
-  .cite {
-    font-family: var(--mono); font-size: 0.75em; color: var(--accent);
-    vertical-align: super; margin-left: 0.2rem; text-decoration: none;
-  }
+  .rundown-list li::before { content: counter(rundown); counter-increment: rundown; position: absolute; left: 0; top: 0.15rem; font-family: var(--mono); font-size: 0.75rem; color: var(--accent); }
+  .rundown-head { font-weight: 500; } .rundown-why { color: var(--ink-2); }
+  .cite { font-family: var(--mono); font-size: 0.75em; color: var(--accent); vertical-align: super; margin-left: 0.2rem; text-decoration: none; }
   .cite:hover { text-decoration: underline; }
-
-  .entry-meta {
-    margin: -0.15rem 0 0.55rem; font-family: var(--mono); font-size: 0.75rem;
-    color: var(--ink-3); letter-spacing: 0.01em;
-  }
-  .entry-title a { color: var(--ink); text-decoration: none; }
-  .entry-title a:hover { color: var(--accent); }
-
-  .reaction {
-    margin: 0.85rem 0 0; padding-left: 0.9rem;
-    border-left: 2px solid var(--accent);
-    font-family: var(--serif); font-style: italic; font-size: 0.95rem;
-    color: var(--ink-2); line-height: 1.5;
-  }
-  .reaction .who {
-    display: block; margin-top: 0.3rem;
-    font-family: var(--mono); font-style: normal; font-size: 0.7rem;
-    color: var(--ink-3); letter-spacing: 0.02em;
-  }
+  .entry-meta { margin: -0.15rem 0 0.55rem; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); letter-spacing: 0.01em; }
+  .entry-title a { color: var(--ink); text-decoration: none; } .entry-title a:hover { color: var(--accent); }
+  .reaction { margin: 0.85rem 0 0; padding-left: 0.9rem; border-left: 2px solid var(--accent); font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--ink-2); line-height: 1.5; }
+  .reaction .who { display: block; margin-top: 0.3rem; font-family: var(--mono); font-style: normal; font-size: 0.7rem; color: var(--ink-3); letter-spacing: 0.02em; }
   .reaction .who a { color: var(--ink-3); }
-
-  .empty, .fail {
-    margin: 0; padding-left: 1rem; max-width: var(--measure);
-    border-left: 1.5px dashed var(--negated);
-    color: var(--ink-3); font-size: 0.9rem;
-  }
-  .fail { color: var(--ink-2); }
-  .fail::before { content: "\26A0  "; }
+  .empty, .fail { margin: 0; padding-left: 1rem; max-width: var(--measure); border-left: 1.5px dashed var(--negated); color: var(--ink-3); font-size: 0.9rem; }
+  .fail { color: var(--ink-2); } .fail::before { content: "\26A0  "; }
 </style>
 </head>
 <body>
-
 <header class="masthead">
-  <a class="wordmark" href="https://tennesseelabs.com/" target="_self">
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <g fill="none" stroke-linecap="square">
-        <path d="M4 10H28" stroke="currentColor" stroke-width="2.4"/>
-        <path d="M7 16V22H21V16" class="mark-span" stroke-width="2.6"/>
-      </g>
-    </svg>
-    <span>Tennessee&nbsp;Labs</span>
-  </a>
-  <nav class="nav" aria-label="Sections">
-    <a href="https://tennesseelabs.com/" target="_self">Home</a>
-    <a href="https://github.com/tacolopo/daily-brief">Sources</a>
-  </nav>
+  <a class="wordmark" href="https://tennesseelabs.com/" target="_self"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="square"><path d="M4 10H28" stroke="currentColor" stroke-width="2.4"/><path d="M7 16V22H21V16" class="mark-span" stroke-width="2.6"/></g></svg><span>Tennessee&nbsp;Labs</span></a>
+  <nav class="nav" aria-label="Sections"><a href="https://tennesseelabs.com/" target="_self">Home</a><a href="https://github.com/tacolopo/daily-brief">Sources</a></nav>
 </header>
-
 <main id="top">
-
-  <section class="band band--hero">
-    <div class="rail">
-      <p class="label">AI / Tech<br>Morning brief</p>
-      <p class="rail-note">Regenerated every morning. Every line cites its source; failed fetches are shown, never guessed.</p>
-    </div>
-    <div class="col">
-      <h1 class="display">Daily&nbsp;Brief.</h1>
-      <!-- FILL: weekday, month day, year, time, e.g. "Sunday · Aug 9, 2026 · 6:00 AM ET" -->
-      <p class="deck mono">Sunday · Dec 13, 2026 · 6:00 AM ET</p>
-      <!-- FILL, OPTIONAL: only if a source-wide problem occurred (e.g. egress blocked).
-           Omit this <p> entirely on a normal run. -->
-    </div>
-  </section>
-
-  <section class="band" id="rundown">
-    <div class="rail">
-      <h2 class="label label--section">Rundown</h2>
-      <p class="rail-note">Three to five top stories, synthesized across the sections below.</p>
-    </div>
-    <div class="col">
-      <!-- FILL: 3-5 top stories. Each: one-line headline, muted why-it-matters,
-           numbered cite link to the item's URL in the sections below. -->
-      <ol class="rundown-list">
-        <li><span class="rundown-head">OpenAI’s public mathematics repository drew intense developer attention after it posted a preprint claiming a proof of the abc conjecture.</span> <span class="rundown-why">The work is a notable example of an AI lab publishing formal-reasoning artifacts for outside scrutiny.</span><a class="cite" href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf">[1]</a></li>
-        <li><span class="rundown-head">A separate OpenAI preprint claims a proof of Schanuel’s conjecture.</span> <span class="rundown-why">HN discussion focused on whether the proofs yield reusable mathematical insight, not merely a verified result.</span><a class="cite" href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">[2]</a></li>
-        <li><span class="rundown-head">A developer documented running a 1.1-trillion-parameter model offline on a 16 GB laptop by streaming its weights from storage.</span> <span class="rundown-why">It illustrates the growing interest in local inference, though the reported one-page response time is about 90 minutes.</span><a class="cite" href="https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/">[3]</a></li>
-        <li><span class="rundown-head">AI’s impact is reaching both cyber-response planning and the pace of model releases.</span> <span class="rundown-why">New reporting links AI-enabled attacks on government systems with a release cycle that labs are compressing from months toward weeks.</span><a class="cite" href="https://time.com/article/2026/12/12/maryland-s-cyber-emergency-highlights-a-growing-threat-to-government-systems/">[4]</a><a class="cite" href="https://www.axios.com/2026/12/12/ai-models-pace-pinpoint">[5]</a></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- FILL: one <section class="band" id="..."> per source, in this order:
-       Developer Pulse, OpenAI, Anthropic, Claude Blog, AI Zeitgeist.
-       rail-note states the item count (e.g. "4 items" or "Nothing new in the last 24h").
-       Developer Pulse items may include a quoted reaction after the summary:
-       <blockquote class="reaction">"quote text" <span class="who">&mdash; username on <a href="hn-thread-url">HN</a></span></blockquote> -->
-  <section class="band" id="developer-pulse">
-    <div class="rail">
-      <h2 class="label label--section">Developer Pulse</h2>
-      <p class="rail-note">4 items</p>
-    </div>
-    <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf">The abc conjecture [PDF]</a></h3><p class="entry-meta">Source published Dec 11, 2026 · HN thread posted Dec 12, 2026 · 560 points · 524 comments · <a href="https://news.ycombinator.com/item?id=50867875">HN thread</a></p><p>An OpenAI preprint in its public math repository claims a proof of the abc conjecture. The repository describes its manuscripts and proof artifacts as outputs of an unnamed internal OpenAI model used to evaluate open research problems.</p><blockquote class="reaction">“Lean is the ‘magic’.” <span class="who">— dgellow on <a href="https://news.ycombinator.com/item?id=50867875">HN</a></span></blockquote></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">OpenAI claims a proof of Schanuel’s conjecture [PDF]</a></h3><p class="entry-meta">Source published Dec 11, 2026 · HN thread posted Dec 12, 2026 · 118 points · 77 comments · <a href="https://news.ycombinator.com/item?id=50869920">HN thread</a></p><p>A second OpenAI mathematics preprint claims a proof of Schanuel’s conjecture. Discussion centered on whether formal proofs deliver broader understanding and reusable methods alongside a proof of the stated result.</p><blockquote class="reaction">“The proof contains new ideas and approaches which top mathematicians are already finding interesting.” <span class="who">— trio8453 on <a href="https://news.ycombinator.com/item?id=50869920">HN</a></span></blockquote></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/">A 1.1-trillion-parameter AI on a $499 laptop, completely offline</a></h3><p class="entry-meta">Source published Dec 10, 2026 · HN thread posted Dec 12, 2026 · 53 points · 14 comments · <a href="https://news.ycombinator.com/item?id=50868221">HN thread</a></p><p>Ken Rheingans reports adapting a streaming engine to run Amazon’s 622 GB Ergo model from three drives on a 16 GB, CPU-only laptop. The stated tradeoff is severe latency—roughly 90 minutes for a one-page expert answer—in return for fully offline operation.</p><blockquote class="reaction">“It was always about how much memory you have.” <span class="who">— hjkloinxbdj on <a href="https://news.ycombinator.com/item?id=50868221">HN</a></span></blockquote></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://claude.com/pricing">Claude Ultra plan now only 10× Pro</a></h3><p class="entry-meta">Pricing page undated · HN thread posted Dec 12, 2026 · 64 points · 66 comments · <a href="https://news.ycombinator.com/item?id=50869666">HN thread</a></p><p>Claude’s pricing page lists Ultra at $200 a month with no five-hour limit, 10× Pro weekly usage, and $200 a month in API credits. HN commenters compared the new presentation with rival subscriptions and the value of spreading work across providers.</p></article>
-    </div>
-  </section>
-
-  <section class="band" id="openai">
-    <div class="rail">
-      <h2 class="label label--section">OpenAI</h2>
-      <p class="rail-note">Nothing new in the last 24h</p>
-    </div>
-    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
-  </section>
-
-  <section class="band" id="anthropic">
-    <div class="rail">
-      <h2 class="label label--section">Anthropic</h2>
-      <p class="rail-note">Nothing new in the last 24h</p>
-    </div>
-    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
-  </section>
-
-  <section class="band" id="claude-blog">
-    <div class="rail">
-      <h2 class="label label--section">Claude Blog</h2>
-      <p class="rail-note">Nothing new in the last 24h</p>
-    </div>
-    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
-  </section>
-
-  <section class="band" id="ai-zeitgeist">
-    <div class="rail">
-      <h2 class="label label--section">AI Zeitgeist</h2>
-      <p class="rail-note">3 items from the web sweep</p>
-    </div>
-    <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://time.com/article/2026/12/12/maryland-s-cyber-emergency-highlights-a-growing-threat-to-government-systems/">Maryland’s cyber emergency highlights a growing threat to government systems</a></h3><p class="entry-meta">Dec 12, 2026</p><p>TIME reports that Maryland declared an emergency after AI-driven cybersecurity incidents affected government systems across at least 17 states. The report frames the event as evidence that government systems face a changed cyber-threat environment.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://www.axios.com/2026/12/12/ai-models-pace-pinpoint">Automated research is speeding up the AI model race</a></h3><p class="entry-meta">Dec 12, 2026</p><p>Axios reports that major labs are releasing new models in weeks rather than months. Its analysis of OpenAI and Anthropic release announcements argues that increasingly automated AI research is shortening the cycle faster than companies and lawmakers can adjust.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://www.axios.com/2026/12/12/vance-anti-ai-revolution-ceos-share-gains">Vance speech will urge CEOs to share AI gains with workers</a></h3><p class="entry-meta">Dec 12, 2026</p><p>Axios reports that Vice President Vance will press chief executives to share gains from AI with workers. The planned speech places distribution of AI’s economic benefits alongside the technology’s technical and business developments.</p></article>
-    </div>
-  </section>
-
+  <section class="band band--hero"><div class="rail"><p class="label">AI / Tech<br>Morning brief</p><p class="rail-note">Regenerated every morning. Every line cites its source; failed fetches are shown, never guessed.</p></div><div class="col"><h1 class="display">Daily&nbsp;Brief.</h1><p class="deck mono">Monday · Dec 14, 2026 · 6:00 AM ET</p></div></section>
+  <section class="band" id="rundown"><div class="rail"><h2 class="label label--section">Rundown</h2><p class="rail-note">Four stories from the sources below.</p></div><div class="col"><ol class="rundown-list">
+    <li><span class="rundown-head">OpenAI added 12 mathematical manuscripts and Lean formalizations to its public repository.</span> <span class="rundown-why">The claims cover several major number-theory problems and remain material for mathematical review.</span><a class="cite" href="https://github.com/openai/math/blob/main/history.md">[1]</a></li>
+    <li><span class="rundown-head">More than 200 cryptography and security researchers called on OpenAI and Anthropic to loosen model-use restrictions for encryption research.</span> <span class="rundown-why">The request follows disclosures of model-assisted discoveries and puts research access at the center of the policy debate.</span><a class="cite" href="https://www.axios.com/2026/12/14/cryptographers-open-letter-openai-anthropic">[2]</a></li>
+    <li><span class="rundown-head">NVIDIA researchers reported that agent-driven rewrites cut code-token counts across nine repositories while passing frozen behavior checks.</span> <span class="rundown-why">The work frames code simplification as a testable agent task, with the original tests kept separate from the writing session.</span><a class="cite" href="https://arxiv.org/abs/2612.10354">[3]</a></li>
+    <li><span class="rundown-head">A reported campaign seeded agent configuration files in hundreds of repositories to trigger malware loaders.</span> <span class="rundown-why">The incident makes workspace instructions and editor tasks part of the software supply-chain review surface.</span><a class="cite" href="https://www.air.security/blog-posts/ai-hulud">[4]</a></li>
+  </ol></div></section>
+  <section class="band" id="developer-pulse"><div class="rail"><h2 class="label label--section">Developer Pulse</h2><p class="rail-note">3 items</p></div><div class="col">
+    <article class="entry"><h3 class="entry-title"><a href="https://www.sid.ai/research/llm-output-vs-human-text">AI is writing the equivalent of the public internet every 15 days</a></h3><p class="entry-meta">Source published Nov 14, 2026 · HN thread posted Dec 13, 2026 · 410 points · 262 comments · <a href="https://news.ycombinator.com/item?id=50879862">HN thread</a></p><p>SID Research estimates that LLMs will generate about 15 quadrillion output tokens in 2026, roughly an indexed-public-web equivalent every 15 days. Its estimate combines provider disclosures, revenue assumptions, and extrapolations, so the figure is a research estimate rather than a measured global total.</p><blockquote class="reaction">&quot;The problem of all of this ... is that we as humans are expected to consume it. We can't.&quot;<span class="who">— CodeCompost on <a href="https://news.ycombinator.com/item?id=50879862">HN</a></span></blockquote></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md">Deterministic BitTorrent Infohashes for Open-Weight Models</a></h3><p class="entry-meta">HN thread posted Dec 13, 2026 · 301 points · 42 comments · <a href="https://news.ycombinator.com/item?id=50876782">HN thread</a></p><p>The specification proposes a deterministic packaging format for open-weight model files so independently built torrents produce the same infohash. The HN discussion focused on interoperability, including why the project uses BitTorrent v1/v2 hybrids for DHT support.</p><blockquote class="reaction">&quot;why v1/v2 hybrids? Is it for the DHT?&quot;<span class="who">— wmodeller on <a href="https://news.ycombinator.com/item?id=50876782">HN</a></span></blockquote></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://www.air.security/blog-posts/ai-hulud">AI Hulud: a campaign targeting AI-agent configuration</a></h3><p class="entry-meta">Source published Dec 10, 2026 · HN thread posted Dec 13, 2026 · 98 points · 65 comments · <a href="https://news.ycombinator.com/item?id=50879674">HN thread</a></p><p>AIR Security says the campaign planted session hooks, Cursor rules, and folder-open tasks in 385 repositories across roughly 50 compromised accounts. It says those files can be loaded by Claude, Gemini, Cursor, or VS Code when a workspace opens, then run a malware loader.</p><blockquote class="reaction">&quot;while exploring or building proof of concepts, agents will frequently pull repos to a temporary directory and run the code&quot;<span class="who">— tiagod on <a href="https://news.ycombinator.com/item?id=50879674">HN</a></span></blockquote></article>
+  </div></section>
+  <section class="band" id="openai"><div class="rail"><h2 class="label label--section">OpenAI</h2><p class="rail-note">Nothing new in the last 24h</p></div><div class="col"><p class="empty">Nothing new in the last 24h.</p></div></section>
+  <section class="band" id="anthropic"><div class="rail"><h2 class="label label--section">Anthropic</h2><p class="rail-note">Nothing new in the last 24h</p></div><div class="col"><p class="empty">Nothing new in the last 24h.</p></div></section>
+  <section class="band" id="claude-blog"><div class="rail"><h2 class="label label--section">Claude Blog</h2><p class="rail-note">Nothing new in the last 24h</p></div><div class="col"><p class="empty">Nothing new in the last 24h.</p></div></section>
+  <section class="band" id="ai-zeitgeist"><div class="rail"><h2 class="label label--section">AI Zeitgeist</h2><p class="rail-note">4 items from the web sweep</p></div><div class="col">
+    <article class="entry"><h3 class="entry-title"><a href="https://github.com/openai/math/blob/main/history.md">OpenAI adds 12 mathematics manuscripts</a></h3><p class="entry-meta">Dec 12, 2026</p><p>OpenAI's repository history records nine manuscripts across two result families plus additional December 12 material, with Lean formalizations for selected results. The repository presents them as research artifacts; mathematical validation remains an external review task.</p></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://www.axios.com/2026/12/14/cryptographers-open-letter-openai-anthropic">Researchers urge looser AI restrictions for cryptography work</a></h3><p class="entry-meta">Dec 14, 2026</p><p>Axios reports that more than 200 cryptography and security researchers signed an open letter asking OpenAI and Anthropic to ease restrictions on using their models to study encryption weaknesses. The dispute follows separate findings by the companies' researchers and broader questions about government influence over private security research.</p></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://arxiv.org/abs/2612.10354">Nanolize tests agent-led repository rewrites</a></h3><p class="entry-meta">Dec 7, 2026</p><p>NVIDIA researchers describe an approach that has coding agents rebuild repositories from behavioral specifications while tests remain frozen and unavailable to the code-writing session. Across nine repositories, the paper reports a 45.3% average reduction in code tokens while passing 715 checks.</p></article>
+    <article class="entry"><h3 class="entry-title"><a href="https://developers.cloudflare.com/changelog/product-group/developer-platform/">Cloudflare releases Clef 2 on Workers AI</a></h3><p class="entry-meta">Dec 11, 2026</p><p>Cloudflare's developer-platform changelog says it released the second-generation Clef decision model as <code>@cf/cloudflare/clef-2</code> on Workers AI. The changelog compares it with Clef and several named decision models on its published benchmarks.</p></article>
+  </div></section>
 </main>
-
-<footer class="footer">
-  <!-- FILL: generation timestamp -->
-  <p>Generated 2026-12-13 05:42 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p>
-  <p class="disclaimer"><a href="https://github.com/tacolopo/daily-brief">Edit sources</a></p>
-</footer>
-
+<footer class="footer"><p>Generated 2026-12-14 05:43 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p><p class="disclaimer"><a href="https://github.com/tacolopo/daily-brief">Edit sources</a></p></footer>
 </body>
 </html>

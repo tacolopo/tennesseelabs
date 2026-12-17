@@ -99,7 +99,7 @@
     <div class="col">
       <h1 class="display">Daily&nbsp;Brief.</h1>
       <!-- FILL: weekday, month day, year, time, e.g. "Sunday · Aug 9, 2026 · 6:00 AM ET" -->
-      <p class="deck mono">Wednesday · Dec 16, 2026 · 6:00 AM ET</p>
+      <p class="deck mono">Thursday · Dec 17, 2026 · 6:00 AM ET</p>
       <!-- FILL, OPTIONAL: only if a source-wide problem occurred (e.g. egress blocked).
            Omit this <p> entirely on a normal run. -->
     </div>
@@ -114,10 +114,10 @@
       <!-- FILL: 3-5 top stories. Each: one-line headline, muted why-it-matters,
            numbered cite link to the item's URL in the sections below. -->
       <ol class="rundown-list">
-        <li><span class="rundown-head">OpenAI says GPT-6 Cyber found an NGINX HTTP/2 flaw may be more reliably exploitable than previously understood.</span> <span class="rundown-why">It is a concrete example of an advanced model being used in vulnerability assessment.</span><a class="cite" href="https://openai.com/index/dynamic-weird-machine-programming">[1]</a></li>
-        <li><span class="rundown-head">Anthropic disclosed its disruption of a deceptive Russian recruitment operation that used Claude for technical and administrative work.</span> <span class="rundown-why">The report underscores how routine-looking prompts can form a harmful operation when viewed together.</span><a class="cite" href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia">[2]</a></li>
-        <li><span class="rundown-head">Google released Gemini Decision 2, a decision model aimed at routing and other choices in agent workflows.</span> <span class="rundown-why">Developers focused on its long-context and multimodal support, while HN discussion quickly turned to price and reliability.</span><a class="cite" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">[3]</a></li>
-        <li><span class="rundown-head">Claude Science is moving into Claude’s web and desktop product, with sharing and reproducible figures.</span> <span class="rundown-why">The change folds long-running scientific workflows into the main Claude environment.</span><a class="cite" href="https://claude.com/resources/articles/claude-science-easier-to-use-and-share">[4]</a></li>
+        <li><span class="rundown-head">Google introduced Gemini Titanium, a gated cybersecurity model for vulnerability discovery, patching, and red teaming.</span> <span class="rundown-why">It drew the day’s strongest developer response, with discussion centered on access and defensive use.</span><a class="cite" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">[1]</a></li>
+        <li><span class="rundown-head">Replit acquired open-source coding-agent maker Cline.</span> <span class="rundown-why">Replit says the deal adds Cline’s on-premises technology while the agent remains Apache 2.0 licensed.</span><a class="cite" href="https://replit.com/news/replit-acquires-cline">[2]</a></li>
+        <li><span class="rundown-head">Claude for Outlook is generally available on paid plans alongside Claude for Excel, PowerPoint, and Word.</span> <span class="rundown-why">Anthropic’s Microsoft 365 push now covers a core communications surface as well as document and spreadsheet work.</span><a class="cite" href="https://claude.com/resources/articles/claude-for-microsoft-365-enterprise">[3]</a></li>
+        <li><span class="rundown-head">Meta released Muse Image 2 and Muse Video 2 for creation and editing across Muse and its apps.</span> <span class="rundown-why">The video model supports clips up to 30 seconds with synchronized audio, and both models are available through Meta’s API.</span><a class="cite" href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/">[4]</a></li>
       </ol>
     </div>
   </section>
@@ -127,35 +127,41 @@
        rail-note states the item count (e.g. "4 items" or "Nothing new in the last 24h").
        Developer Pulse items may include a quoted reaction after the summary:
        <blockquote class="reaction">"quote text" <span class="who">&mdash; username on <a href="hn-thread-url">HN</a></span></blockquote> -->
-  <section class="band" id="developer-pulse"><div class="rail"><h2 class="label label--section">Developer Pulse</h2><p class="rail-note">4 items</p></div><div class="col">
-    <article class="entry"><h3 class="entry-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">Gemini Decision 2</a></h3><p class="entry-meta">Source published Dec 15, 2026 · HN thread posted Dec 15, 2026 · 439 points · 128 comments · <a href="https://news.ycombinator.com/item?id=50911482">HN thread</a></p><p>Google describes Decision 2 as a faster Decisions API upgrade for long-context, multimodal, and routing tasks. It supports a 256K context window.</p><blockquote class="reaction">"I wonder if this will lead to more determinism or reliability in LLMs especially at lower cost." <span class="who">— arkaya-labs on <a href="https://news.ycombinator.com/item?id=50911482">HN</a></span></blockquote></article>
-    <article class="entry"><h3 class="entry-title"><a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/">AI attack tools are making margin calls on tech debt</a></h3><p class="entry-meta">Source published Dec 15, 2026 · HN thread posted Dec 16, 2026 · 238 points · 155 comments · <a href="https://news.ycombinator.com/item?id=50914441">HN thread</a></p><p>Krebs on Security reports that autonomous attack platforms automate time-consuming attack phases, increasing the cost of long-neglected infrastructure and security assumptions.</p><blockquote class="reaction">"Either it gets fixed or it gets hacked." <span class="who">— skeledrew on <a href="https://news.ycombinator.com/item?id=50914441">HN</a></span></blockquote></article>
-    <article class="entry"><h3 class="entry-title"><a href="https://www.simonsfoundation.org/news/can-ai-models-think-creatively-scientists-fed-them-fake-universes-to-find-out/">Can AI models think creatively? Scientists fed them fake universes to find out</a></h3><p class="entry-meta">Source published Dec 15, 2026 · HN thread posted Dec 16, 2026 · 72 points · 76 comments · <a href="https://news.ycombinator.com/item?id=50913292">HN thread</a></p><p>The Simons Foundation describes experiments that test whether models can infer hidden structure in simulated worlds; the discussion focused on whether that measures creativity or principled reasoning.</p><blockquote class="reaction">"Not really sure this tests creativity - seems more like principled reasoning to me." <span class="who">— nl on <a href="https://news.ycombinator.com/item?id=50913292">HN</a></span></blockquote></article>
-    <article class="entry"><h3 class="entry-title"><a href="https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api">Browser in the Agent API</a></h3><p class="entry-meta">Source published Dec 15, 2026 · HN thread posted Dec 15, 2026 · 91 points · 57 comments · <a href="https://news.ycombinator.com/item?id=50905922">HN thread</a></p><p>Perplexity introduced a Chromium browser to its Agent API, according to the product announcement and HN submission.</p></article>
-  </div></section>
+  <section class="band" id="developer-pulse">
+    <div class="rail">
+      <h2 class="label label--section">Developer Pulse</h2>
+      <p class="rail-note">4 items</p>
+    </div>
+    <div class="col">
+      <article class="entry"><h3 class="entry-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Gemini Titanium</a></h3><p class="entry-meta">Source published Dec 16, 2026 · HN thread posted Dec 16, 2026 · 710 points · 323 comments · <a href="https://news.ycombinator.com/item?id=50921547">HN thread</a></p><p>Google introduced Gemini Titanium for vulnerability discovery, patching, and red teaming. The company says it is making the model available gradually to trusted defenders.</p><blockquote class="reaction">"Give me a homelab version." <span class="who">— zf00002 on <a href="https://news.ycombinator.com/item?id=50921547">HN</a></span></blockquote></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://github.com/saadkamal/opensky">Opensky, an open-source alternative to OpenAI Skydive</a></h3><p class="entry-meta">HN thread posted Dec 16, 2026 · 525 points · 136 comments · <a href="https://news.ycombinator.com/item?id=50920909">HN thread</a></p><p>Opensky is a GitHub project presented as an open-source alternative to Skydive. The discussion focused on the speed at which a multi-contributor implementation appeared after the original launch.</p><blockquote class="reaction">"The most interesting part of this to me is the fact it’s got 356 commits in like two days." <span class="who">— jjice on <a href="https://news.ycombinator.com/item?id=50920909">HN</a></span></blockquote></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/">Gemini Live 1 and Gemini Live Duplex 1</a></h3><p class="entry-meta">Source published Dec 16, 2026 · HN thread posted Dec 16, 2026 · 321 points · 119 comments · <a href="https://news.ycombinator.com/item?id=50925298">HN thread</a></p><p>Google launched two models for real-time audio and video conversation. Gemini Live Duplex 1 supports full-duplex interaction, so it can see, listen, and speak at the same time.</p><blockquote class="reaction">"It responds almost unnaturally fast." <span class="who">— patrickmcnamara on <a href="https://news.ycombinator.com/item?id=50925298">HN</a></span></blockquote></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark">DeepSeek V4.1 Flash 1214 coding benchmark</a></h3><p class="entry-meta">Source published Dec 16, 2026 · HN thread posted Dec 16, 2026 · 228 points · 91 comments · <a href="https://news.ycombinator.com/item?id=50922254">HN thread</a></p><p>Requesty reports that DeepSeek V4.1 Flash 1214 solved 113 of 129 real Go backend tasks in its benchmark, tying fourth among 36 models. The post puts the run cost at $14.86.</p></article>
+    </div>
+  </section>
 
-  <section class="band" id="openai"><div class="rail"><h2 class="label label--section">OpenAI</h2><p class="rail-note">5 items</p></div><div class="col">
-    <article class="entry"><h3 class="entry-title"><a href="https://openai.com/business/customer-stories/deutsche-telekom-iaw">How Deutsche Telekom turns conversation into connection</a></h3><p class="entry-meta">Dec 16, 2026</p><p>Deutsche Telekom is using OpenAI models and Codex for real-time AI translation in phone calls, according to OpenAI.</p></article>
-    <article class="entry"><h3 class="entry-title"><a href="https://openai.com/index/dynamic-weird-machine-programming">Dynamic Weird Machine Programming</a></h3><p class="entry-meta">Dec 15, 2026</p><p>OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. It says some flaws may be more reliably exploitable than previously thought.</p></article>
-    <article class="entry"><h3 class="entry-title"><a href="https://openai.com/index/the-judgement-bubble">The judgement bubble</a></h3><p class="entry-meta">Dec 15, 2026</p><p>Hemanth Asirvatham and Elliott Mokski consider why the cost of taking advice leaves a role for human judgment, even with superintelligent AI.</p></article>
-    <article class="entry"><h3 class="entry-title"><a href="https://openai.com/index/enterprise-ai-in-2027">AI use is accelerating. So is the gap between companies.</a></h3><p class="entry-meta">Dec 15, 2026</p><p>OpenAI says enterprise AI use more than doubled in 2026 and agents spread across industries; the post looks at how frontier firms prepare for agentic enterprises in 2027.</p></article>
-    <article class="entry"><h3 class="entry-title"><a href="https://openai.com/business/customer-stories/meesho-code-review-codex">How Meesho lets AI clear low-risk pull requests</a></h3><p class="entry-meta">Dec 15, 2026</p><p>Meesho’s system, built with GPT-6.1 Sol and the Codex SDK, checks for proven bugs and routes higher-risk changes to human review.</p></article>
-  </div></section>
+  <section class="band" id="openai">
+    <div class="rail">
+      <h2 class="label label--section">OpenAI</h2>
+      <p class="rail-note">3 items</p>
+    </div>
+    <div class="col"><article class="entry"><h3 class="entry-title"><a href="https://openai.com/business/customer-stories/perfectted">PerfectTed is making AI everyone’s advantage</a></h3><p class="entry-meta">Dec 17, 2026</p><p>OpenAI says PerfectTed uses ChatGPT, Codex, and the OpenAI API to support creativity, automate workflows, and scale its matcha business.</p></article><article class="entry"><h3 class="entry-title"><a href="https://openai.com/business/customer-stories/deutsche-telekom-iaw">How Deutsche Telekom turns conversation into connection</a></h3><p class="entry-meta">Dec 16, 2026</p><p>Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, according to OpenAI’s customer story.</p></article><article class="entry"><h3 class="entry-title"><a href="https://openai.com/business/customer-stories/brex-daybreak-security-reviews">How Brex is testing Daybreak to speed up security reviews</a></h3><p class="entry-meta">Dec 16, 2026</p><p>Brex is testing Daybreak for application security. Its head of trust describes lessons from early work on prioritizing alerts.</p></article></div>
+  </section>
 
   <section class="band" id="anthropic">
     <div class="rail">
       <h2 class="label label--section">Anthropic</h2>
-      <p class="rail-note">2 items</p>
+      <p class="rail-note">Nothing new in the last 24h</p>
     </div>
-    <div class="col"><article class="entry"><h3 class="entry-title"><a href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia">Disrupting a deceptive recruitment operation</a></h3><p class="entry-meta">Dec 15, 2026</p><p>Anthropic says it detected and banned accounts used to support a deceptive recruitment operation for Russia’s war against Ukraine. Its report says the actors used Claude for recruitment-tracking software, recruiter scripts, travel planning, reports, and a surveillance app; Anthropic, OpenAI, and Meta disrupted related accounts.</p></article><article class="entry"><h3 class="entry-title"><a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators">Policy principles for embedding independent evaluators in frontier AI companies</a></h3><p class="entry-meta">Dec 15, 2026</p><p>Anthropic proposes seven principles for laws that would place independent evaluators inside frontier AI companies. It argues that evaluators should assess both model risks and the developer’s safety practices, with government intervention possible where evidence indicates catastrophic risk.</p></article></div>
+    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
   </section>
 
   <section class="band" id="claude-blog">
     <div class="rail">
       <h2 class="label label--section">Claude Blog</h2>
-      <p class="rail-note">1 item</p>
+      <p class="rail-note">4 items</p>
     </div>
-    <div class="col"><article class="entry"><h3 class="entry-title"><a href="https://claude.com/resources/articles/claude-science-easier-to-use-and-share">Making Claude Science easier to use and share</a></h3><p class="entry-meta">Dec 15, 2026</p><p>Claude Science is moving from a standalone app into Claude on web and desktop. Anthropic says researchers can search scientific databases, run long analyses and GPU jobs on their own clusters, and create reproducible figures; Team and Enterprise users can share work with colleagues.</p></article></div>
+    <div class="col"><article class="entry"><h3 class="entry-title"><a href="https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts">How the Claude Code team uses Artifacts</a></h3><p class="entry-meta">Dec 16, 2026</p><p>The Claude Code team distinguishes short-lived artifacts from living tools that remain useful over time. The latter are maintained or connected to live data.</p></article><article class="entry"><h3 class="entry-title"><a href="https://claude.dev/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices</a></h3><p class="entry-meta">Dec 16, 2026</p><p>Claude published a new best-practices post for Claude Code.</p></article><article class="entry"><h3 class="entry-title"><a href="https://claude.com/blog/connect-plugins-with-claude-account">Let users sign up and connect to your plugin with their Claude account</a></h3><p class="entry-meta">Dec 16, 2026</p><p>Developers can add Claude as a sign-in option for their plugin in beta.</p></article><article class="entry"><h3 class="entry-title"><a href="https://claude.com/resources/articles/claude-for-microsoft-365-enterprise">Advancing Claude for Microsoft 365</a></h3><p class="entry-meta">Dec 16, 2026</p><p>Claude for Outlook is generally available on all paid plans, joining Claude for Excel, PowerPoint, and Word.</p></article></div>
   </section>
 
   <section class="band" id="ai-zeitgeist">
@@ -164,9 +170,9 @@
       <p class="rail-note">3 items from the web sweep</p>
     </div>
     <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/">Lyria 4: Evolving music generation into co-production</a></h3><p class="entry-meta">Dec 15, 2026</p><p>Google introduced Lyria 4, a music model that creates a timestamped song plan before generating audio. The company says users can revise sections, instruments, lyrics, and genre, with availability beginning in Flow Music, the Gemini API, AI Studio, and selected Gemini plans.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://www.axios.com/2026/12/15/dario-amodei-anthropic-2027-ai-warning">Anthropic CEO’s preview of AI in 2027</a></h3><p class="entry-meta">Dec 15, 2026</p><p>Axios reports that Dario Amodei discussed the possibility that AI-enabled cyberattacks could worsen before AI-powered defenses catch up, while expressing uncertainty about the path ahead.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/">Nvidia releases an open-weight decision model</a></h3><p class="entry-meta">Dec 15, 2026</p><p>TechCrunch reports that Nvidia released Nemotron 3.5 Decision, an open-weight, customizable 8-billion-parameter model for fast, repeatable choices in agent workflows. The model is available through Hugging Face and can be post-trained on an organization’s data.</p></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://replit.com/news/replit-acquires-cline">Replit acquires Cline</a></h3><p class="entry-meta">Dec 16, 2026</p><p>Replit acquired Cline, the company behind the open-source coding agent. Replit says Cline’s on-premises technology will complement its cloud platform, while Cline remains Apache 2.0 licensed.</p></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/">Meta introduces Muse Image 2 and Muse Video 2</a></h3><p class="entry-meta">Dec 16, 2026</p><p>Meta released new image and video generation models for Muse, Meta AI, Instagram, Edits, and WhatsApp. Muse Video 2 can generate clips up to 30 seconds with synchronized audio; developers can also use both models through the Meta Model API.</p></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/">Google to pay $1 billion and let schools opt out of AI mode, Reuters reports</a></h3><p class="entry-meta">Dec 16, 2026</p><p>Reuters reports that Google will pay $1 billion and allow schools to opt out of AI mode under an FTC settlement.</p></article>
     </div>
   </section>
 
@@ -174,7 +180,7 @@
 
 <footer class="footer">
   <!-- FILL: generation timestamp -->
-  <p>Generated 2026-12-16 05:43 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p>
+  <p>Generated 2026-12-17 05:43 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p>
   <p class="disclaimer"><a href="https://github.com/tacolopo/daily-brief">Edit sources</a></p>
 </footer>
 

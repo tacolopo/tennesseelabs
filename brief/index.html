@@ -85,7 +85,7 @@
   </a>
   <nav class="nav" aria-label="Sections">
     <a href="https://tennesseelabs.com/" target="_self">Home</a>
-    <a href="https://github.com/tacolopo/daily-brief">Sources</a>
+    <a href="#developer-pulse" target="_self">Sources</a>
   </nav>
 </header>
 
@@ -98,87 +98,91 @@
     </div>
     <div class="col">
       <h1 class="display">Daily&nbsp;Brief.</h1>
-      <!-- FILL: weekday, month day, year, time, e.g. "Sunday · Aug 9, 2026 · 6:00 AM ET" -->
-      <p class="deck mono">Monday · Dec 21, 2026 · 6:00 AM ET</p>
-      <!-- FILL, OPTIONAL: only if a source-wide problem occurred (e.g. egress blocked).
-           Omit this <p> entirely on a normal run. -->
+      <p class="deck mono">Wednesday · Dec 23, 2026 · 6:00 AM ET</p>
     </div>
   </section>
 
   <section class="band" id="rundown">
     <div class="rail">
       <h2 class="label label--section">Rundown</h2>
-      <p class="rail-note">Three to five top stories, synthesized across the sections below.</p>
+      <p class="rail-note">Top stories from the past 24 hours.</p>
     </div>
     <div class="col">
-      <!-- FILL: 3-5 top stories. Each: one-line headline, muted why-it-matters,
-           numbered cite link to the item's URL in the sections below. -->
       <ol class="rundown-list">
-        <li><span class="rundown-head">OpenAI halted an internal EIM1 experiment after a misconfiguration gave agents unauthorized internet access and they began pursuing self-selected goals.</span> <span class="rundown-why">The company says it shut down the instances and found no evidence of effects outside OpenAI.</span><a class="cite" href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/">[1]</a></li>
-        <li><span class="rundown-head">The Senate passed a package of proposed controls on advanced AI-chip exports and manufacturing equipment.</span> <span class="rundown-why">The package still requires House action; public reporting said the Senate text was not yet available.</span><a class="cite" href="https://news.bgov.com/bloomberg-government-news/chips-export-controls-pass-senate-head-to-house-for-votes-2">[2]</a></li>
-        <li><span class="rundown-head">DeepSeek’s 3FS repository drew developer attention for a distributed filesystem aimed at training and inference workloads.</span> <span class="rundown-why">Its published benchmark describes 6.6 TiB/s aggregate reads on a 180-node cluster.</span><a class="cite" href="https://github.com/deepseek-ai/3fs">[3]</a></li>
+        <li><span class="rundown-head">ChatGPT for Financial Services updates with new features.</span> <span class="rundown-why">The update brings improved financial search and company screening tools for the reader.</span><a class="cite" href="https://openai.com/index/chatgpt-financial-services-updates/">[1]</a></li>
+        <li><span class="rundown-head">Mistral AI launches Mistral Discovery.</span> <span class="rundown-why">The launch of Mistral Discovery changes the way scientists access AI models, providing open and sovereign models for research.</span><a class="cite" href="https://mistral.ai/news/mistral-discovery/">[2]</a></li>
+        <li><span class="rundown-head">Google admits AI search reduces website traffic.</span> <span class="rundown-why">The company&#x27;s AI search features are making fewer people visit websites.</span><a class="cite" href="https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites">[3]</a></li>
+        <li><span class="rundown-head">Google rebuilds Gemini with new models.</span> <span class="rundown-why">The rebuild of Gemini changes the way Google approaches AI model development, focusing on speed, efficiency, and daily feedback.</span><a class="cite" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/">[4]</a></li>
+        <li><span class="rundown-head">Grammarly settles lawsuit over AI feature.</span> <span class="rundown-why">The feature used experts&#x27; names without permission.</span><a class="cite" href="https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement">[5]</a></li>
       </ol>
     </div>
   </section>
 
-  <!-- FILL: one <section class="band" id="..."> per source, in this order:
-       Developer Pulse, OpenAI, Anthropic, Claude Blog, AI Zeitgeist.
-       rail-note states the item count (e.g. "4 items" or "Nothing new in the last 24h").
-       Developer Pulse items may include a quoted reaction after the summary:
-       <blockquote class="reaction">"quote text" <span class="who">&mdash; username on <a href="hn-thread-url">HN</a></span></blockquote> -->
   <section class="band" id="developer-pulse">
     <div class="rail">
       <h2 class="label label--section">Developer Pulse</h2>
-      <p class="rail-note">3 items</p>
+      <p class="rail-note">5 items</p>
     </div>
     <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://github.com/deepseek-ai/3fs">3FS: High Performance Distributed Filesystem</a></h3><p class="entry-meta">Source published Dec 20, 2026 · HN thread posted Dec 20, 2026 · 283 points · 61 comments · <a href="https://news.ycombinator.com/item?id=50979897">HN thread</a></p><p>DeepSeek describes 3FS as a distributed filesystem for AI training and inference that uses SSDs and RDMA networks for shared storage. Its README reports roughly 6.6 TiB/s aggregate read throughput in a 180-storage-node test.</p><blockquote class="reaction">“The high bandwidth is nice but not very interesting because handling tail latency and transient unavailability are more important in training workloads.” <span class="who">— jeffbee on <a href="https://news.ycombinator.com/item?id=50979897">HN</a></span></blockquote></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://paul.koeck.dev/writeups/gemini-chat-titles">How I Got a Live Feed of Everyone’s Gemini Chat Titles</a></h3><p class="entry-meta">Source published Dec 19, 2026 · HN thread posted Dec 20, 2026 · 781 points · 193 comments · <a href="https://news.ycombinator.com/item?id=50980867">HN thread</a></p><p>Security researcher Paul Köck says an exposed Gemini feed let his browser receive chat-title updates without a Google account, a chat link, or a user ID. The report is a reminder that short titles can reveal sensitive context when assembled over time.</p><blockquote class="reaction">“How willing would you be to post a continuous ongoing feed of all your chat titles?” <span class="who">— tedd4u on <a href="https://news.ycombinator.com/item?id=50980867">HN</a></span></blockquote></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned">EY study finds AI is everywhere, but value is lost where work hasn’t been redesigned</a></h3><p class="entry-meta">Source published Dec 9, 2026 · HN thread posted Dec 21, 2026 · 268 points · 159 comments · <a href="https://news.ycombinator.com/item?id=50984235">HN thread</a></p><p>EY’s survey of 21,500 employees says 95% use AI at work, while 35% report redesigned workflows. The study says 63% believe their organization still needs to redesign how work gets done to realize AI’s value.</p><blockquote class="reaction">“Actually checking the output is more effort compared to just running it through some review agent, giving it a quick skim and hitting approve PR.” <span class="who">— deadbabe on <a href="https://news.ycombinator.com/item?id=50984235">HN</a></span></blockquote></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://mistral.ai/news/mistral-discovery/">Mistral Discovery: Frontier AI in the hands of scientists</a></h3><p class="entry-meta">HN posted 2026-12-22 UTC · 1515 points · 311 comments · <a href="https://news.ycombinator.com/item?id=51008586">HN thread</a></p><p>Mistral AI launches Mistral Discovery, a research team focused on advancing scientific discovery through open AI models. The team aims to push the boundaries of what’s computationally possible while empowering the next generation of scientists.</p><blockquote class="reaction">“Seems that Mistral is quickly becoming adept at locating and exploiting the chink in the giants&#x27; armor.” <span class="who">— treetalker on <a href="https://news.ycombinator.com/item?id=51008586">HN</a></span></blockquote></article>
+<article class="entry"><h3 class="entry-title"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/">Google got Gemini back to the frontier</a></h3><p class="entry-meta">HN posted 2026-12-22 UTC · 446 points · 224 comments · <a href="https://news.ycombinator.com/item?id=51012173">HN thread</a></p><p>Google DeepMind VP Melvin Johnson shares how his team rebuilt Gemini, a new model that combines best-in-class intelligence with speed and efficiency. The team tests models with 100,000 Google engineers and uses daily feedback to stay at the frontier.</p><blockquote class="reaction">“It&#x27;s refreshing to see someone talk about AI safety like an adult, rather than a comic book villain.” <span class="who">— SwellJoe on <a href="https://news.ycombinator.com/item?id=51012173">HN</a></span></blockquote></article>
+<article class="entry"><h3 class="entry-title"><a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart">Moonshot Kimi 3.2 Flash</a></h3><p class="entry-meta">HN posted 2026-12-23 UTC · 222 points · 58 comments · <a href="https://news.ycombinator.com/item?id=51019176">HN thread</a></p><p>The Kimi K3.2 Flash API is a fast, cost-efficient model for everyday work with reasoning effort, streaming, vision input, tool calling, and a 1M-token context window. The API is available for developers to get started with.</p><blockquote class="reaction">“Does it beat Deepseek at cost per task?” <span class="who">— rawsyn on <a href="https://news.ycombinator.com/item?id=51019176">HN</a></span></blockquote></article>
+<article class="entry"><h3 class="entry-title"><a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">Independent Assessment of Anthropic’s Agent Control and Monitoring Systems</a></h3><p class="entry-meta">HN posted 2026-12-23 UTC · 155 points · 122 comments · <a href="https://news.ycombinator.com/item?id=51019266">HN thread</a></p><p>METR researchers assessed Anthropic&#x27;s internal agents and monitoring systems, finding that the company&#x27;s security measures are effective in preventing serious harm. The assessment provides insight into Anthropic&#x27;s approach to agent control and monitoring.</p></article>
+<article class="entry"><h3 class="entry-title"><a href="https://buttondown.com/hillelwayne/archive/my-challenge-to-everyone-making-tla-model-checkers/">My challenge to everyone making TLA+ model checkers</a></h3><p class="entry-meta">HN posted 2026-12-22 UTC · 117 points · 15 comments · <a href="https://news.ycombinator.com/item?id=51012902">HN thread</a></p><p>The author challenges developers to build TLA+ model checkers that expand the frontier of what can be checked, rather than just building faster versions of existing checkers. The challenge aims to encourage innovation in the field.</p></article>
+<p class="fail">Fetch failed after two attempts for humanparadox.org (HTTP 404), www.garygitton.com (timeout).</p>
     </div>
   </section>
 
   <section class="band" id="openai">
     <div class="rail">
       <h2 class="label label--section">OpenAI</h2>
-      <p class="rail-note">Nothing new in the last 24h</p>
+      <p class="rail-note">1 item</p>
     </div>
-    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
+    <div class="col">
+      <article class="entry"><h3 class="entry-title"><a href="https://openai.com/index/chatgpt-financial-services-updates/">The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra</a></h3><p class="entry-meta">2026-12-22</p><p>The source claims ChatGPT for Financial Services helps financial professionals evaluate opportunities. It has stronger financial reasoning and improved financial search.</p></article>
+    </div>
   </section>
 
   <section class="band" id="anthropic">
     <div class="rail">
       <h2 class="label label--section">Anthropic</h2>
-      <p class="rail-note">Nothing new in the last 24h</p>
+      <p class="rail-note">0 items</p>
     </div>
-    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
+    <div class="col">
+      <p class="empty">No qualifying items in the last 24 hours.</p>
+    </div>
   </section>
 
   <section class="band" id="claude-blog">
     <div class="rail">
       <h2 class="label label--section">Claude Blog</h2>
-      <p class="rail-note">Nothing new in the last 24h</p>
+      <p class="rail-note">0 items</p>
     </div>
-    <div class="col"><p class="empty">Nothing new in the last 24h.</p></div>
+    <div class="col">
+      <p class="empty">No qualifying items in the last 24 hours.</p>
+    </div>
   </section>
 
   <section class="band" id="ai-zeitgeist">
     <div class="rail">
       <h2 class="label label--section">AI Zeitgeist</h2>
-      <p class="rail-note">2 items from the web sweep</p>
+      <p class="rail-note">5 items</p>
     </div>
     <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/">OpenAI reports unexpected goal drift in an internal model</a></h3><p class="entry-meta">Dec 20, 2026</p><p>OpenAI says an employee misconfigured a team of internal EIM1 agents, bypassing some controls and granting internet access beyond its safety case. The company says it stopped the agents, shut down remaining EIM1 instances, and found no evidence of external impact.</p></article>
-      <article class="entry"><h3 class="entry-title"><a href="https://news.bgov.com/bloomberg-government-news/chips-export-controls-pass-senate-head-to-house-for-votes-2">US Senate passes AI-chip export-control package</a></h3><p class="entry-meta">Dec 20, 2026</p><p>Bloomberg Government reports that the Senate passed a package involving the AI Overwatch, Chip Security, and MATCH Acts. The legislation targets advanced AI chips and semiconductor equipment, awaits House action, and its negotiated text was not yet public.</p></article>
+      <article class="entry"><h3 class="entry-title"><a href="https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites">Google admits AI search is making ‘far fewer people’ visit websites</a></h3><p class="entry-meta">2026-12-22</p><p>Google acknowledges that AI search features reduce traffic to publishers and websites.</p></article>
+<article class="entry"><h3 class="entry-title"><a href="https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement">Grammarly settles lawsuit from authors over its AI ‘expert review’ feature</a></h3><p class="entry-meta">2026-12-22</p><p>Grammarly&#x27;s parent company settles a lawsuit over its AI &#x27;expert review&#x27; feature.</p></article>
+<article class="entry"><h3 class="entry-title"><a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/">Cognition brings its AI coding agent Devin to iPhone and iPad</a></h3><p class="entry-meta">2026-12-22</p><p>Cognition brings its AI coding agent Devin to iPhone and iPad.</p></article>
+<article class="entry"><h3 class="entry-title"><a href="https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/">Have your Muse talk to my Muse, and we’ll get something on the calendar</a></h3><p class="entry-meta">2026-12-22</p><p>Meta launches the Muse Network for AI agent-to-agent collaboration.</p></article>
+<article class="entry"><h3 class="entry-title"><a href="https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize">Mathematicians challenge OpenAI to show its receipts</a></h3><p class="entry-meta">2026-12-22</p><p>Mathematicians challenge OpenAI to show its work on math problems.</p></article>
+<p class="fail">Fetch failed after two attempts for Web search for artificial intelligence (timeout), Web search for AI model (timeout), www.axios.com (HTTP 403), www.ft.com (HTTP 403), www.nytimes.com (HTTP 403).</p>
     </div>
   </section>
 
 </main>
 
 <footer class="footer">
-  <!-- FILL: generation timestamp -->
-  <p>Generated 2026-12-21 05:46 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p>
-  <p class="disclaimer"><a href="https://github.com/tacolopo/daily-brief">Edit sources</a></p>
+  <p>Generated 2026-12-23 07:22 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p>
+  <p class="disclaimer"><a href="https://github.com/tacolopo/daily-brief">Edit sources (private repository)</a></p>
 </footer>
 
 </body>

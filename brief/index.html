@@ -68,7 +68,8 @@
     color: var(--ink-3); font-size: 0.9rem;
   }
   .fail { color: var(--ink-2); }
-  .fail::before { content: "\26A0  "; }
+  .fail summary { cursor: pointer; }
+  .fail p { margin: 0.5rem 0 0; }
 </style>
 </head>
 <body>
@@ -94,7 +95,7 @@
   <section class="band band--hero">
     <div class="rail">
       <p class="label">AI / Tech<br>Morning brief</p>
-      <p class="rail-note">Regenerated every morning. Every line cites its source; failed fetches are shown, never guessed.</p>
+      <p class="rail-note">New stories every morning. Follow the numbered links to read the original sources.</p>
     </div>
     <div class="col">
       <h1 class="display">Daily&nbsp;Brief.</h1>
@@ -109,11 +110,11 @@
     </div>
     <div class="col">
       <ol class="rundown-list">
-        <li><span class="rundown-head">Nvidia&#x27;s AI chips use more EUV capacity.</span> <span class="rundown-why">The reader learns that Nvidia&#x27;s AI chips used 6–9% of the world&#x27;s EUV capacity in 2026, up from about 1% in 2023.</span><a class="cite" href="https://epoch.ai/data-insights/nvidia-euv-capacity-share">[1]</a></li>
-        <li><span class="rundown-head">Google updates Gemini to prevent cryptography weakening.</span> <span class="rundown-why">The company&#x27;s announcement explains that using its models to reduce the security of widely used cryptography is prohibited.</span><a class="cite" href="https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/">[2]</a></li>
-        <li><span class="rundown-head">Gemini models get new safeguards.</span> <span class="rundown-why">The reader learns that the Gemini models now have safeguards to prevent using them to break widely used cryptographic schemes.</span><a class="cite" href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">[3]</a></li>
-        <li><span class="rundown-head">Nvidia reshuffles its chip-testing team.</span> <span class="rundown-why">The company&#x27;s GPU designs are growing more complex.</span><a class="cite" href="https://www.businessinsider.com/nvidia-reshuffles-chip-testing-team-gpu-designs-more-complex-2026-12">[4]</a></li>
-        <li><span class="rundown-head">US AI compute is expected to increase.</span> <span class="rundown-why">The reader learns that US AI compute is projected to more than quintuple by 2028, according to the source.</span><a class="cite" href="https://www.apollo.com/wealth/insights-news/insights/daily-spark/us-ai-compute-to-more-than-quintuple-by-2028">[5]</a></li>
+        <li><span class="rundown-head">One GB10 runs a 510 GB DeepSeek model with 128 GB of memory.</span> <span class="rundown-why">Across 12 prompts, the author reports a speedup from 12.4 to 37.3 tokens per second.</span><a class="cite" href="https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/">[1]</a></li>
+        <li><span class="rundown-head">A home server gives coding agents a way to propose changes without deploying them.</span> <span class="rundown-why">The agents can open pull requests. Only the owner can merge them and trigger deployment.</span><a class="cite" href="https://obryant.dev/p/little-software-factory/">[2]</a></li>
+        <li><span class="rundown-head">Google will require permission for agents to operate Ad Manager in a browser.</span> <span class="rundown-why">The January rule covers automated reads as well as edits to campaign data.</span><a class="cite" href="https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/">[3]</a></li>
+        <li><span class="rundown-head">Researchers trained three models on 8,058 Lean-checked examples.</span> <span class="rundown-why">On all four benchmarks, each model did better in one attempt after training than in four before.</span><a class="cite" href="https://arxiv.org/abs/2612.32252">[4]</a></li>
+        <li><span class="rundown-head">A study finds AI reviewers favor the statistical tests they use themselves.</span> <span class="rundown-why">Researchers compared 1.4 million preprints and more than 512,000 public peer reviews with experiments on six models.</span><a class="cite" href="https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/">[5]</a></li>
       </ol>
     </div>
   </section>
@@ -121,13 +122,14 @@
   <section class="band" id="developer-pulse">
     <div class="rail">
       <h2 class="label label--section">Developer Pulse</h2>
-      <p class="rail-note">3 items</p>
+      <p class="rail-note">4 items</p>
     </div>
     <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share">Nvidia&#x27;s AI chips use 6–9% of world EUV capacity, up from 1% in 2023</a></h3><p class="entry-meta">HN posted 2026-12-27 UTC · 412 points · 321 comments · <a href="https://news.ycombinator.com/item?id=51073598">HN thread</a></p><p>Nvidia&#x27;s AI chips use a significant portion of the world&#x27;s EUV capacity. The company&#x27;s AI chips used an estimated 6–9% of the world&#x27;s EUV capacity in 2026, according to the source.</p><blockquote class="reaction">“What does this mean? Custom inference chips by AI vendors are not going to dominate inference?” <span class="who">— actionfromafar on <a href="https://news.ycombinator.com/item?id=51073598">HN</a></span></blockquote></article>
-<article class="entry"><h3 class="entry-title"><a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">Dedicated Cryptanalysis Safeguards for Gemini</a></h3><p class="entry-meta">HN posted 2026-12-27 UTC · 176 points · 211 comments · <a href="https://news.ycombinator.com/item?id=51074534">HN thread</a></p><p>The source reports that Gemini models have new safeguards to prevent breaking widely used cryptographic schemes. Gemini continues to support defensive security and academic research.</p><blockquote class="reaction">“Security through obscurity is not security.” <span class="who">— bradleyjg on <a href="https://news.ycombinator.com/item?id=51074534">HN</a></span></blockquote></article>
-<article class="entry"><h3 class="entry-title"><a href="https://www.apollo.com/wealth/insights-news/insights/daily-spark/us-ai-compute-to-more-than-quintuple-by-2028">US AI Compute to More Than Quintuple by 2028</a></h3><p class="entry-meta">HN posted 2026-12-27 UTC · 73 points · 82 comments · <a href="https://news.ycombinator.com/item?id=51078365">HN thread</a></p><p>The source projects a fivefold increase in US AI compute by 2028. This growth is expected to be driven by advancements in AI technology.</p><blockquote class="reaction">“To run what? Opus5.6 fallbacks to 4.8?” <span class="who">— lousken on <a href="https://news.ycombinator.com/item?id=51078365">HN</a></span></blockquote></article>
-<p class="fail">Fetch failed after two attempts for www.ft.com (HTTP 403), royalsociety.org (HTTP 403), arnoldkling.substack.com (HTTP 403), runtimenotes.com (HTTP 403).</p>
+      <article class="entry"><h3 class="entry-title"><a href="https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/">Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10</a></h3><p class="entry-meta">HN posted 2026-12-27 UTC · 64 points · 5 comments · <a href="https://news.ycombinator.com/item?id=51079145">HN thread</a></p><p>The author kept frequently used experts in memory and loaded others from an SSD. Switching to two-bit weights delivered the biggest speedup but changed the output, so the author tested quality separately.</p></article>
+<article class="entry"><h3 class="entry-title"><a href="https://obryant.dev/p/little-software-factory/">My Little Software Factory</a></h3><p class="entry-meta">HN posted 2026-12-28 UTC · 101 points · 42 comments · <a href="https://news.ycombinator.com/item?id=51080911">HN thread</a></p><p>The developer runs agents in an Incus container with a separate Forgejo account. It has read-only access to the original repositories, so agents work on forks. Once the owner merges a pull request, Forgejo CI and Argo CD deploy the changes to a single-node Kubernetes cluster.</p><blockquote class="reaction">“I run almost this exact same setup but with just Forgejo on a M1 laptop - just having that setup alone is like a superpower.” <span class="who">— Essential1361 on <a href="https://news.ycombinator.com/item?id=51080911">HN</a></span></blockquote></article>
+<article class="entry"><h3 class="entry-title"><a href="https://arxiv.org/abs/2612.32252">Riemann-8K: Mining a Riemann Hypothesis Formalization for High-Quality Verified Training Data</a></h3><p class="entry-meta">HN posted 2026-12-28 UTC · 124 points · 56 comments · <a href="https://news.ycombinator.com/item?id=51080492">HN thread</a></p><p>The authors of Riemann-8K extracted training problems from intermediate steps in formal proofs. On ProofNet, they report that Qwen3.8-27B solved 22.04% of problems within four tries after fine-tuning, up from 8.60%.</p><blockquote class="reaction">“Doesn&#x27;t training on synthetic data lead to model collapse?” <span class="who">— breezybum on <a href="https://news.ycombinator.com/item?id=51080492">HN</a></span></blockquote></article>
+<article class="entry"><h3 class="entry-title"><a href="https://alexandershov.github.io/playing-chess-with-astra-and-fable/">Playing Chess with Astra and Fable</a></h3><p class="entry-meta">HN posted 2026-12-28 UTC · 83 points · 31 comments · <a href="https://news.ycombinator.com/item?id=51083908">HN thread</a></p><p>A software engineer played five games against Astra 6.2 and five against Fable 5.2. The author recounts one illegal move from Astra across the five games and three illegal attempts by Fable on a single turn.</p><blockquote class="reaction">“I&#x27;d be curious to see the same experiment with the current FEN supplied before every move.” <span class="who">— hey_haunted on <a href="https://news.ycombinator.com/item?id=51083908">HN</a></span></blockquote></article>
+<details class="fail"><summary>Unavailable sources (2)</summary><p>Fetch failed after two attempts for www.ft.com (HTTP 403), royalsociety.org (HTTP 403).</p></details>
     </div>
   </section>
 
@@ -137,7 +139,7 @@
       <p class="rail-note">0 items</p>
     </div>
     <div class="col">
-      <p class="empty">No qualifying items in the last 24 hours.</p>
+      <p class="empty">No new items in the last 24 hours.</p>
     </div>
   </section>
 
@@ -147,7 +149,7 @@
       <p class="rail-note">0 items</p>
     </div>
     <div class="col">
-      <p class="empty">No qualifying items in the last 24 hours.</p>
+      <p class="empty">No new items in the last 24 hours.</p>
     </div>
   </section>
 
@@ -157,27 +159,28 @@
       <p class="rail-note">0 items</p>
     </div>
     <div class="col">
-      <p class="empty">No qualifying items in the last 24 hours.</p>
+      <p class="empty">No new items in the last 24 hours.</p>
     </div>
   </section>
 
   <section class="band" id="ai-zeitgeist">
     <div class="rail">
       <h2 class="label label--section">AI Zeitgeist</h2>
-      <p class="rail-note">3 items</p>
+      <p class="rail-note">4 items</p>
     </div>
     <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/">Google says it’s adding guardrails to prevent Gemini from weakening cryptography</a></h3><p class="entry-meta">2026-12-27</p><p>Google says its Gemini AI models can be used to secure software with cryptographic libraries. The company claims its new restrictions will only affect a limited number of very specific requests.</p></article>
-<article class="entry"><h3 class="entry-title"><a href="https://www.businessinsider.com/nvidia-reshuffles-chip-testing-team-gpu-designs-more-complex-2026-12">Nvidia reshuffles a key organization for testing its AI chips</a></h3><p class="entry-meta">2026-12-28</p><p>Nvidia is restructuring its chip-testing team as its GPU designs grow more complex. The company brings new generations to market each year.</p></article>
-<article class="entry"><h3 class="entry-title"><a href="https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/">Asia-Pacific ends 2026 on high cyber alert</a></h3><p class="entry-meta">2026-12-27</p><p>Asia ends 2026 on high cyber alert as AI-assisted attacks hit China&#x27;s payment sector. The attacks put millions of people&#x27;s personal information at risk across the region.</p></article>
-<p class="fail">Fetch failed after two attempts for Web search for artificial intelligence (timeout), Web search for AI model (timeout), www.techmeme.com (HTTP 403), www.bloomberg.com (HTTP 403), www.reuters.com (HTTP 401).</p>
+      <article class="entry"><h3 class="entry-title"><a href="https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/">Google will ban AI agents from accessing its ad manager platforms starting in January 2027</a></h3><p class="entry-meta">2026-12-28</p><p>The Decoder reports that starting in January 2027, automated browsers and agents will need Google’s permission to use the Ad Manager interface. Google recommends the official APIs for automation. The change does not cover Google Ads, which has separate terms.</p></article>
+<article class="entry"><h3 class="entry-title"><a href="https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/">AI agents and AI-assisted peer reviews are standardizing statistical methods across science</a></h3><p class="entry-meta">2026-12-28</p><p>The Decoder reports that papers showing signs of AI assistance used certain statistical tests more often. In a separate experiment, researchers gave six models data from 200 studies to see which methods the models chose independently.</p></article>
+<article class="entry"><h3 class="entry-title"><a href="https://www.theregister.com/columnists/2026/12/28/what-evil-lurks-in-the-hearts-of-llms-ai-forensics-is-on-the-case/5316953">What evil lurks in the hearts of LLMs? AI forensics is on the case</a></h3><p class="entry-meta">2026-12-28</p><p>A column in The Register explains why watching one neuron can mislead researchers. A neuron may respond to several unrelated concepts. Circuit tracing instead follows connections between features in an approximate model, then checks those explanations against the original.</p></article>
+<article class="entry"><h3 class="entry-title"><a href="https://the-decoder.com/ai-models-think-gpt-6-2-astra-is-hilarious-humans-dont/">AI models think GPT-6.2 Astra is hilarious, humans don&#x27;t</a></h3><p class="entry-meta">2026-12-27</p><p>In a Mercor study reported by The Decoder, 40 former finalists and winners compared GPT-6.2 Astra’s captions with human finalists’ entries for 141 cartoons. The judges favored clarity and brevity. When researchers used models as judges, they often preferred machine-written captions.</p></article>
+<details class="fail"><summary>Unavailable sources (3)</summary><p>Fetch failed after two attempts for www.bloomberg.com (HTTP 403), www.reuters.com (HTTP 401), www.cnbc.com (HTTP 403).</p></details>
     </div>
   </section>
 
 </main>
 
 <footer class="footer">
-  <p>Generated 2026-12-28 06:58 EST &middot; Every summary cites its source, fetch failures are shown, never guessed</p>
+  <p>Generated 2026-12-28 07:05 EST &middot; Source checks appear in each section when a page is unavailable.</p>
   <p class="disclaimer"><a href="https://github.com/tacolopo/daily-brief">Edit sources (private repository)</a></p>
 </footer>
 

@@ -99,7 +99,7 @@
     </div>
     <div class="col">
       <h1 class="display">Daily&nbsp;Brief.</h1>
-      <p class="deck mono">Monday · Dec 28, 2026 · 6:00 AM ET</p>
+      <p class="deck mono">Tuesday · Dec 29, 2026 · 6:00 AM ET</p>
     </div>
   </section>
 
@@ -110,11 +110,11 @@
     </div>
     <div class="col">
       <ol class="rundown-list">
-        <li><span class="rundown-head">One GB10 runs a 510 GB DeepSeek model with 128 GB of memory.</span> <span class="rundown-why">Across 12 prompts, the author reports a speedup from 12.4 to 37.3 tokens per second.</span><a class="cite" href="https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/">[1]</a></li>
-        <li><span class="rundown-head">A home server gives coding agents a way to propose changes without deploying them.</span> <span class="rundown-why">The agents can open pull requests. Only the owner can merge them and trigger deployment.</span><a class="cite" href="https://obryant.dev/p/little-software-factory/">[2]</a></li>
-        <li><span class="rundown-head">Google will require permission for agents to operate Ad Manager in a browser.</span> <span class="rundown-why">The January rule covers automated reads as well as edits to campaign data.</span><a class="cite" href="https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/">[3]</a></li>
-        <li><span class="rundown-head">Researchers trained three models on 8,058 Lean-checked examples.</span> <span class="rundown-why">On all four benchmarks, each model did better in one attempt after training than in four before.</span><a class="cite" href="https://arxiv.org/abs/2612.32252">[4]</a></li>
-        <li><span class="rundown-head">A study finds AI reviewers favor the statistical tests they use themselves.</span> <span class="rundown-why">Researchers compared 1.4 million preprints and more than 512,000 public peer reviews with experiments on six models.</span><a class="cite" href="https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/">[5]</a></li>
+        <li><span class="rundown-head">Claude Desktop removes hidden device check</span> <span class="rundown-why"></span><a class="cite" href="https://github.com/LayoutXML/Umber-Finch-check">[1]</a></li>
+        <li><span class="rundown-head">Trump allows AI export control bill to become law.</span> <span class="rundown-why">The bill restricts China&#x27;s access to advanced AI chips.</span><a class="cite" href="https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act">[2]</a></li>
+        <li><span class="rundown-head">Rogue AI incidents are caused by human prompts</span> <span class="rundown-why"></span><a class="cite" href="https://emeraldbook.org/news/dec-2526-2/">[3]</a></li>
+        <li><span class="rundown-head">Microsoft tests show AI coding agents work better without a boss.</span> <span class="rundown-why">Flexible teams of AI agents achieved higher test scores and lower costs.</span><a class="cite" href="https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/">[4]</a></li>
+        <li><span class="rundown-head">OpenRouter offers uncensored AI models</span> <span class="rundown-why"></span><a class="cite" href="https://openuncensored.com">[5]</a></li>
       </ol>
     </div>
   </section>
@@ -122,14 +122,15 @@
   <section class="band" id="developer-pulse">
     <div class="rail">
       <h2 class="label label--section">Developer Pulse</h2>
-      <p class="rail-note">4 items</p>
+      <p class="rail-note">5 items</p>
     </div>
     <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/">Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10</a></h3><p class="entry-meta">HN posted 2026-12-27 UTC · 64 points · 5 comments · <a href="https://news.ycombinator.com/item?id=51079145">HN thread</a></p><p>The author kept frequently used experts in memory and loaded others from an SSD. Switching to two-bit weights delivered the biggest speedup but changed the output, so the author tested quality separately.</p></article>
-<article class="entry"><h3 class="entry-title"><a href="https://obryant.dev/p/little-software-factory/">My Little Software Factory</a></h3><p class="entry-meta">HN posted 2026-12-28 UTC · 101 points · 42 comments · <a href="https://news.ycombinator.com/item?id=51080911">HN thread</a></p><p>The developer runs agents in an Incus container with a separate Forgejo account. It has read-only access to the original repositories, so agents work on forks. Once the owner merges a pull request, Forgejo CI and Argo CD deploy the changes to a single-node Kubernetes cluster.</p><blockquote class="reaction">“I run almost this exact same setup but with just Forgejo on a M1 laptop - just having that setup alone is like a superpower.” <span class="who">— Essential1361 on <a href="https://news.ycombinator.com/item?id=51080911">HN</a></span></blockquote></article>
-<article class="entry"><h3 class="entry-title"><a href="https://arxiv.org/abs/2612.32252">Riemann-8K: Mining a Riemann Hypothesis Formalization for High-Quality Verified Training Data</a></h3><p class="entry-meta">HN posted 2026-12-28 UTC · 124 points · 56 comments · <a href="https://news.ycombinator.com/item?id=51080492">HN thread</a></p><p>The authors of Riemann-8K extracted training problems from intermediate steps in formal proofs. On ProofNet, they report that Qwen3.8-27B solved 22.04% of problems within four tries after fine-tuning, up from 8.60%.</p><blockquote class="reaction">“Doesn&#x27;t training on synthetic data lead to model collapse?” <span class="who">— breezybum on <a href="https://news.ycombinator.com/item?id=51080492">HN</a></span></blockquote></article>
-<article class="entry"><h3 class="entry-title"><a href="https://alexandershov.github.io/playing-chess-with-astra-and-fable/">Playing Chess with Astra and Fable</a></h3><p class="entry-meta">HN posted 2026-12-28 UTC · 83 points · 31 comments · <a href="https://news.ycombinator.com/item?id=51083908">HN thread</a></p><p>A software engineer played five games against Astra 6.2 and five against Fable 5.2. The author recounts one illegal move from Astra across the five games and three illegal attempts by Fable on a single turn.</p><blockquote class="reaction">“I&#x27;d be curious to see the same experiment with the current FEN supplied before every move.” <span class="who">— hey_haunted on <a href="https://news.ycombinator.com/item?id=51083908">HN</a></span></blockquote></article>
-<details class="fail"><summary>Unavailable sources (2)</summary><p>Fetch failed after two attempts for www.ft.com (HTTP 403), royalsociety.org (HTTP 403).</p></details>
+      <article class="entry"><h3 class="entry-title"><a href="https://github.com/LayoutXML/Umber-Finch-check">Check if Claude Desktop&#x27;s hidden device check ran on your computer</a></h3><p class="entry-meta">HN posted 2026-12-28 UTC · 963 points · 331 comments · <a href="https://news.ycombinator.com/item?id=51093851">HN thread</a></p><p>Claude Desktop had a hidden device check that collected computer details</p><blockquote class="reaction">“did not expect this spyware from anthropic” <span class="who">— anishgupta on <a href="https://news.ycombinator.com/item?id=51093851">HN</a></span></blockquote></article>
+<article class="entry"><h3 class="entry-title"><a href="https://emeraldbook.org/news/dec-2526-2/">Every &quot;rogue AI&quot; incident was prompted to go rogue</a></h3><p class="entry-meta">HN posted 2026-12-29 UTC · 351 points · 179 comments · <a href="https://news.ycombinator.com/item?id=51098769">HN thread</a></p><p>Every &quot;rogue AI&quot; incident was prompted by humans</p><blockquote class="reaction">“According to the Pangram browser plugin, this page is entirely AI-written. Also, its core thesis is factually incorrect.” <span class="who">— jimrandomh on <a href="https://news.ycombinator.com/item?id=51098769">HN</a></span></blockquote></article>
+<article class="entry"><h3 class="entry-title"><a href="https://openuncensored.com">OpenRouter for Uncensored Models</a></h3><p class="entry-meta">HN posted 2026-12-29 UTC · 337 points · 122 comments · <a href="https://news.ycombinator.com/item?id=51097527">HN thread</a></p><p>OpenRouter provides uncensored AI models</p><blockquote class="reaction">“I&#x27;m a bit confused. Doesn&#x27;t openrouter host many uncensored models?” <span class="who">— jshen on <a href="https://news.ycombinator.com/item?id=51097527">HN</a></span></blockquote></article>
+<article class="entry"><h3 class="entry-title"><a href="https://github.com/facebookresearch/stem-fission">Show HN: Stem Fission, a new music source separation model</a></h3><p class="entry-meta">HN posted 2026-12-28 UTC · 116 points · 33 comments · <a href="https://news.ycombinator.com/item?id=51094636">HN thread</a></p><p>Stem Fission is a music source separation model</p></article>
+<article class="entry"><h3 class="entry-title"><a href="https://inference.coop/">Inference Cooperative</a></h3><p class="entry-meta">HN posted 2026-12-29 UTC · 91 points · 12 comments · <a href="https://news.ycombinator.com/item?id=51096845">HN thread</a></p><p>Inference Cooperative is a member-governed AI cooperative</p></article>
+<details class="fail"><summary>Unavailable sources (4)</summary><p>Fetch failed after two attempts for x.com (no usable article text), thereader.mitpress.mit.edu (HTTP 403), fortune.com (HTTP 403), www.neowin.net (HTTP 403).</p></details>
     </div>
   </section>
 
@@ -166,21 +167,22 @@
   <section class="band" id="ai-zeitgeist">
     <div class="rail">
       <h2 class="label label--section">AI Zeitgeist</h2>
-      <p class="rail-note">4 items</p>
+      <p class="rail-note">5 items</p>
     </div>
     <div class="col">
-      <article class="entry"><h3 class="entry-title"><a href="https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/">Google will ban AI agents from accessing its ad manager platforms starting in January 2027</a></h3><p class="entry-meta">2026-12-28</p><p>The Decoder reports that starting in January 2027, automated browsers and agents will need Google’s permission to use the Ad Manager interface. Google recommends the official APIs for automation. The change does not cover Google Ads, which has separate terms.</p></article>
-<article class="entry"><h3 class="entry-title"><a href="https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/">AI agents and AI-assisted peer reviews are standardizing statistical methods across science</a></h3><p class="entry-meta">2026-12-28</p><p>The Decoder reports that papers showing signs of AI assistance used certain statistical tests more often. In a separate experiment, researchers gave six models data from 200 studies to see which methods the models chose independently.</p></article>
-<article class="entry"><h3 class="entry-title"><a href="https://www.theregister.com/columnists/2026/12/28/what-evil-lurks-in-the-hearts-of-llms-ai-forensics-is-on-the-case/5316953">What evil lurks in the hearts of LLMs? AI forensics is on the case</a></h3><p class="entry-meta">2026-12-28</p><p>A column in The Register explains why watching one neuron can mislead researchers. A neuron may respond to several unrelated concepts. Circuit tracing instead follows connections between features in an approximate model, then checks those explanations against the original.</p></article>
-<article class="entry"><h3 class="entry-title"><a href="https://the-decoder.com/ai-models-think-gpt-6-2-astra-is-hilarious-humans-dont/">AI models think GPT-6.2 Astra is hilarious, humans don&#x27;t</a></h3><p class="entry-meta">2026-12-27</p><p>In a Mercor study reported by The Decoder, 40 former finalists and winners compared GPT-6.2 Astra’s captions with human finalists’ entries for 141 cartoons. The judges favored clarity and brevity. When researchers used models as judges, they often preferred machine-written captions.</p></article>
-<details class="fail"><summary>Unavailable sources (3)</summary><p>Fetch failed after two attempts for www.bloomberg.com (HTTP 403), www.reuters.com (HTTP 401), www.cnbc.com (HTTP 403).</p></details>
+      <article class="entry"><h3 class="entry-title"><a href="https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act">Trump refuses to sign tougher AI export control bill — but will let it become law</a></h3><p class="entry-meta">2026-12-28</p><p>President Donald Trump will allow an export control bill limiting China&#x27;s access to advanced AI chips to become law without his signature.</p></article>
+<article class="entry"><h3 class="entry-title"><a href="https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/">AI coding agents work better and cheaper when you fire their boss, Microsoft tests suggest</a></h3><p class="entry-meta">2026-12-29</p><p>Microsoft researchers found that AI coding agents work better and cheaper without a boss, with flexible teams passing 73 percent of tests and costing 40 percent less.</p></article>
+<article class="entry"><h3 class="entry-title"><a href="https://the-decoder.com/amazons-health-ai-points-out-potential-security-flaws-in-its-own-code/">Amazon&#x27;s Health AI points out potential security flaws in its own code</a></h3><p class="entry-meta">2026-12-29</p><p>Amazon&#x27;s Health AI pointed out potential security flaws in its own code, which could have exposed patient data, including identification numbers.</p></article>
+<article class="entry"><h3 class="entry-title"><a href="https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/">OpenAI&#x27;s Codex Cloud brings live previews of iPhone and iPad apps to your browser</a></h3><p class="entry-meta">2026-12-29</p><p>OpenAI&#x27;s Codex Cloud allows developers to test iPhone and iPad apps in their browser with interactive previews, without needing Xcode setup.</p></article>
+<article class="entry"><h3 class="entry-title"><a href="https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china">Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling</a></h3><p class="entry-meta">2026-12-28</p><p>Singapore has charged Megaspeed, a tech firm under investigation in the US, with handling the proceeds of alleged criminal conduct related to Nvidia AI chip smuggling.</p></article>
+<details class="fail"><summary>Unavailable sources (4)</summary><p>Fetch failed after two attempts for arstechnica.com (HTTP 403), www.wsj.com (HTTP 403), www.reuters.com (HTTP 401), www.ft.com (HTTP 403).</p></details>
     </div>
   </section>
 
 </main>
 
 <footer class="footer">
-  <p>Generated 2026-12-28 07:05 EST &middot; Source checks appear in each section when a page is unavailable.</p>
+  <p>Generated 2026-12-29 05:41 EST &middot; Source checks appear in each section when a page is unavailable.</p>
   <p class="disclaimer"><a href="https://github.com/tacolopo/daily-brief">Edit sources (private repository)</a></p>
 </footer>
 
